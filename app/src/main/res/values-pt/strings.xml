@@ -1,0 +1,93 @@
+<resources>
+    <string name="launcher_name_photos">Fotos</string>
+    <string name="launcher_name_gallery">Galeria</string>
+    <string name="tab_library">Fototeca</string>
+    <string name="tab_collections">Coleções</string>
+    <string name="action_search">Buscar</string>
+    <string name="debug_media_title">Mídia (debug)</string>
+    <string name="debug_media_permission">Permissão: %1$s</string>
+    <string name="debug_media_counts">Itens %1$d · fotos %2$d · vídeos %3$d · favoritos %4$d · ocultos %5$d · apagados %6$d · motion %7$d · live %8$d · meses %9$d · álbuns %10$d</string>
+    <string name="debug_media_sync">Última sincronização: %1$s (%2$d ms, completa=%3$b, +%4$d ~%5$d −%6$d)</string>
+    <string name="debug_media_timing">Primeira carga: %1$d ms · primeira página: %2$d ms · %3$s</string>
+    <string name="debug_media_request">Pedir acesso</string>
+    <string name="debug_media_full_sync">Sincronizar tudo</string>
+    <string name="vault_hide_message_photo">Esta foto será ocultada, mas poderá ser encontrada no álbum Itens Ocultos. Ela some de outros apps de galeria e do backup do Google Fotos.</string>
+    <string name="vault_hide_message_video">Este vídeo será ocultado, mas poderá ser encontrado no álbum Itens Ocultos. Ele some de outros apps de galeria e do backup do Google Fotos.</string>
+    <string name="vault_hide_message_photos">Estas fotos serão ocultadas, mas poderão ser encontradas no álbum Itens Ocultos. Elas somem de outros apps de galeria e do backup do Google Fotos.</string>
+    <string name="vault_hide_message_videos">Estes vídeos serão ocultados, mas poderão ser encontrados no álbum Itens Ocultos. Eles somem de outros apps de galeria e do backup do Google Fotos.</string>
+    <string name="vault_hide_message_items">Estes itens serão ocultados, mas poderão ser encontrados no álbum Itens Ocultos. Eles somem de outros apps de galeria e do backup do Google Fotos.</string>
+    <string name="vault_protect_message">Estes itens já estão ocultos no Lume, mas outros apps de galeria e o backup do Google Fotos ainda os veem. Protegê-los move os arquivos para o Lume.</string>
+    <plurals name="vault_hide_photos">
+        <item quantity="one">Ocultar Foto</item>
+        <item quantity="other">Ocultar %1$s Fotos</item>
+    </plurals>
+    <plurals name="vault_hide_videos">
+        <item quantity="one">Ocultar Vídeo</item>
+        <item quantity="other">Ocultar %1$s Vídeos</item>
+    </plurals>
+    <plurals name="vault_hide_items">
+        <item quantity="one">Ocultar Item</item>
+        <item quantity="other">Ocultar %1$s Itens</item>
+    </plurals>
+    <plurals name="vault_protect_items">
+        <item quantity="one">Proteger Item</item>
+        <item quantity="other">Proteger %1$s Itens</item>
+    </plurals>
+    <string name="vault_unhide_message_one">Este item voltará para a Fototeca e ficará visível em outros apps.</string>
+    <string name="vault_unhide_message_other">Estes itens voltarão para a Fototeca e ficarão visíveis em outros apps.</string>
+    <plurals name="vault_unhide_photos">
+        <item quantity="one">Mostrar Foto</item>
+        <item quantity="other">Mostrar %1$s Fotos</item>
+    </plurals>
+    <plurals name="vault_unhide_videos">
+        <item quantity="one">Mostrar Vídeo</item>
+        <item quantity="other">Mostrar %1$s Vídeos</item>
+    </plurals>
+    <plurals name="vault_unhide_items">
+        <item quantity="one">Mostrar Item</item>
+        <item quantity="other">Mostrar %1$s Itens</item>
+    </plurals>
+    <string name="vault_delete_message_one">Este item oculto será apagado para sempre. Itens ocultos não passam pela seção Apagados.</string>
+    <string name="vault_delete_message_other">Estes itens ocultos serão apagados para sempre. Itens ocultos não passam pela seção Apagados.</string>
+    <plurals name="vault_delete_photos">
+        <item quantity="one">Apagar Foto</item>
+        <item quantity="other">Apagar %1$s Fotos</item>
+    </plurals>
+    <plurals name="vault_delete_videos">
+        <item quantity="one">Apagar Vídeo</item>
+        <item quantity="other">Apagar %1$s Vídeos</item>
+    </plurals>
+    <plurals name="vault_delete_items">
+        <item quantity="one">Apagar Item</item>
+        <item quantity="other">Apagar %1$s Itens</item>
+    </plurals>
+    <string name="vault_working_hide">Ocultando…</string>
+    <string name="vault_working_unhide">Mostrando…</string>
+    <string name="vault_working_message">Não feche o Lume até terminar.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_denied_title">Nada foi ocultado</string>
+    <string name="vault_denied_message">Sem a permissão para apagar os originais, eles continuariam visíveis em outros apps. Os itens continuam na Fototeca.</string>
+    <string name="vault_partial_title">Alguns itens não foram ocultados</string>
+    <plurals name="vault_copy_failed">
+        <item quantity="one">%1$s item não pôde ser copiado com segurança e continua visível.</item>
+        <item quantity="other">%1$s itens não puderam ser copiados com segurança e continuam visíveis.</item>
+    </plurals>
+    <plurals name="vault_kept_visible">
+        <item quantity="one">%1$s item continua visível porque o original não foi apagado.</item>
+        <item quantity="other">%1$s itens continuam visíveis porque os originais não foram apagados.</item>
+    </plurals>
+    <string name="vault_undecided">Não foi possível confirmar se alguns originais foram apagados. O Lume confere de novo na próxima abertura.</string>
+    <string name="vault_restore_failed_title">Alguns itens continuam ocultos</string>
+    <plurals name="vault_restore_failed">
+        <item quantity="one">%1$s item não pôde voltar para a Fototeca. Verifique o espaço livre e tente de novo.</item>
+        <item quantity="other">%1$s itens não puderam voltar para a Fototeca. Verifique o espaço livre e tente de novo.</item>
+    </plurals>
+    <string name="shortcut_search">Buscar</string>
+    <string name="shortcut_favorites">Favoritos</string>
+    <string name="shortcut_recents">Recentes</string>
+    <string name="shortcut_memories">Memórias</string>
+    <string name="widget_featured_name">Fotos em Destaque</string>
+    <string name="widget_featured_description">Uma memória ou foto em destaque, que muda ao longo do dia.</string>
+    <string name="widget_featured_title">Em Destaque</string>
+    <string name="widget_featured_empty">Abra o Lume para ver suas fotos em destaque.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memory_on_this_day">Neste Dia</string>
+    <string name="memory_trip">Viagem</string>
+    <string name="memory_trip_subtitle">Viagem em %1$d</string>
+    <string name="memory_weekend">Fim de Semana</string>
+    <string name="memory_weekend_in">Fim de Semana em %1$s</string>
+    <string name="memory_month">%1$s de %2$d</string>
+    <string name="memory_year">%1$d em fotos</string>
+    <string name="memory_holiday">%1$s de %2$d</string>
+    <string name="memory_holiday_new_year">Ano Novo</string>
+    <string name="memory_holiday_carnival">Carnaval</string>
+    <string name="memory_holiday_good_friday">Sexta-feira Santa</string>
+    <string name="memory_holiday_easter">Páscoa</string>
+    <string name="memory_holiday_tiradentes">Tiradentes</string>
+    <string name="memory_holiday_labour">Dia do Trabalho</string>
+    <string name="memory_holiday_corpus_christi">Corpus Christi</string>
+    <string name="memory_holiday_independence">Independência</string>
+    <string name="memory_holiday_aparecida">Nossa Senhora Aparecida</string>
+    <string name="memory_holiday_all_souls">Finados</string>
+    <string name="memory_holiday_republic">Proclamação da República</string>
+    <string name="memory_holiday_black_consciousness">Consciência Negra</string>
+    <string name="memory_holiday_christmas">Natal</string>
+</resources>

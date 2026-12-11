@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/shortcut_glyph" android:pathData="M54,73 C40,63 35,56 35,48 C35,42 39.5,37.5 45.5,37.5 C49,37.5 52,39.3 54,42.2 C56,39.3 59,37.5 62.5,37.5 C68.5,37.5 73,42 73,48 C73,56 68,63 54,73 Z" />
+</vector>

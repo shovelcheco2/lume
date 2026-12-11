@@ -1,0 +1,54 @@
+<resources>
+    <string name="viewer_today">Hoje</string>
+    <string name="viewer_yesterday">Ontem</string>
+    <string name="viewer_back">Voltar</string>
+    <string name="viewer_more">Mais</string>
+    <string name="viewer_share">Compartilhar</string>
+    <string name="viewer_favorite">Favoritar</string>
+    <string name="viewer_unfavorite">Desfavoritar</string>
+    <string name="viewer_info">Informações</string>
+    <string name="viewer_edit">Editar</string>
+    <string name="viewer_delete">Apagar</string>
+    <string name="viewer_filmstrip">Miniaturas</string>
+    <string name="viewer_live">AO VIVO</string>
+    <string name="viewer_live_hint">Toque e segure para reproduzir</string>
+
+    <string name="viewer_play">Reproduzir</string>
+    <string name="viewer_pause">Pausar</string>
+    <string name="viewer_mute">Silenciar</string>
+    <string name="viewer_unmute">Ativar Som</string>
+    <string name="viewer_seek">Posição do vídeo</string>
+
+    <string name="viewer_copy">Copiar</string>
+    <string name="viewer_duplicate">Duplicar</string>
+    <string name="viewer_add_to_album">Adicionar ao Álbum</string>
+    <string name="viewer_adjust_date">Ajustar Data e Hora</string>
+    <string name="viewer_adjust_location">Ajustar Localização</string>
+    <string name="viewer_hide">Ocultar</string>
+    <string name="viewer_wallpaper">Usar como Papel de Parede</string>
+    <string name="viewer_open_with">Abrir com…</string>
+    <string name="viewer_speed">Velocidade</string>
+    <string name="viewer_speed_value">%1$s×</string>
+    <string name="viewer_pip">Picture-in-Picture</string>
+    <string name="viewer_share_chooser">Compartilhar com</string>
+    <string name="viewer_open_chooser">Abrir com</string>
+    <string name="viewer_copied">Copiado</string>
+
+    <string name="viewer_add_caption">Adicione uma Legenda</string>
+    <string name="viewer_no_camera">Sem informações da câmera</string>
+    <string name="viewer_video">Vídeo</string>
+    <string name="viewer_megapixels">%1$s MP</string>
+    <string name="viewer_fps">%1$s FPS</string>
+    <string name="viewer_date_at">%1$s às %2$s</string>
+    <string name="viewer_unhide">Mostrar</string>
+    <string name="viewer_people">Pessoas</string>
+    <string name="viewer_add_name">Adicionar Nome</string>
+    <string name="viewer_open_map">Abrir no Mapa</string>
+    <string name="viewer_wallpaper_home">Tela de Início</string>
+    <string name="viewer_wallpaper_lock">Tela de Bloqueio</string>
+    <string name="viewer_wallpaper_both">Ambas</string>
+    <string name="viewer_wallpaper_cancel">Cancelar</string>
+    <string name="viewer_wallpaper_done">Papel de parede definido</string>
+    <string name="viewer_wallpaper_failed">Não foi possível definir o papel de parede</string>
+    <string name="viewer_filmstrip_item">Item %1$d de %2$d</string>
+</resources>

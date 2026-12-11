@@ -1,0 +1,53 @@
+Lume
+Copyright 2026 shovelcheco2
+
+This product includes software adapted from third parties:
+
+AndroidLiquidGlass by Kyant (Apache License 2.0)
+https://github.com/Kyant0/AndroidLiquidGlass
+Adapted files: core/designsystem/src/main/kotlin/io/github/shovelcheco2/lume/core/designsystem/glass/internal/
+(InteractiveHighlight.kt, DampedDragAnimation.kt, DragGestureInspector.kt) and the sliding selection pill in
+core/designsystem/src/main/kotlin/io/github/shovelcheco2/lume/core/designsystem/chrome/GlassSlidingCapsule.kt,
+based on the catalog components LiquidBottomTabs, LiquidBottomTab and LiquidButton; and
+core/designsystem/src/main/kotlin/io/github/shovelcheco2/lume/core/designsystem/components/internal/LiquidThumb.kt,
+based on LiquidToggle.
+Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+Slideshow music (feature/show/src/main/res/raw/), re-encoded to Opus 64 kbit/s, all dedicated to the public domain
+under Creative Commons Zero (CC0 1.0): https://creativecommons.org/publicdomain/zero/1.0/
+- show_track_merfolk.ogg: "Merfolk Music Box" by Komiku
+  https://commons.wikimedia.org/wiki/File:Komiku_-_46_-_Merfolk_Music_Box.ogg
+- show_track_beach.ogg: "Beach" by Loyalty Freak Music
+  https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_08_-_Beach.ogg
+- show_track_softly.ogg: "Softly" by Loyalty Freak Music
+  https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_06_-_Softly.ogg
+
+Offline place names (core/media/src/main/assets/geo/cities15000.bin.gz) are derived from the GeoNames
+"cities15000" and "admin1CodesASCII" files by GeoNames (https://www.geonames.org/), licensed under Creative
+Commons Attribution 4.0 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Changes: reduced to name, first-level region, country code and coordinates, re-encoded by tools/geo/build_geonames.py.
+
+Face recognition model (core/media/src/main/assets/people/mobilefacenet.tflite) is the pretrained MobileFaceNet
+from MobileFaceNet_TF by sirius-ai (Apache License 2.0): https://github.com/sirius-ai/MobileFaceNet_TF
+Changes: converted from the frozen graph MobileFaceNet_9925_9680.pb to TensorFlow Lite with float16 weights.
+
+Maps (feature/collections, Mapa) use MapLibre Native for Android (org.maplibre.gl:android-sdk), BSD 2-Clause License:
+https://github.com/maplibre/maplibre-native/blob/main/LICENSE.md
+Map tiles and styles are loaded at run time from OpenFreeMap (https://openfreemap.org), styles "liberty" and "dark",
+built from OpenMapTiles (https://openmaptiles.org, schema under CC BY 4.0) with data from OpenStreetMap
+contributors, available under the Open Database License (ODbL 1.0): https://www.openstreetmap.org/copyright
+The map screen shows this attribution at all times.
+
+Libraries used as dependencies (not redistributed in this repository; resolved by Gradle, versions in gradle/libs.versions.toml):
+- Apache License 2.0: AndroidX (core, activity, lifecycle, navigation, paging, room, datastore, work, biometric,
+  exifinterface, profileinstaller, splashscreen, Compose), Media3 (exoplayer, transformer, effect, ui-compose),
+  Hilt and Dagger, Coil 3, Telephoto (me.saket.telephoto), Haze (dev.chrisbanes.haze), Backdrop and Shapes by Kyant
+  (io.github.kyant0), Kotlin and kotlinx.coroutines.
+  http://www.apache.org/licenses/LICENSE-2.0
+- Google Play services (ML Kit text recognition, image labeling, face detection; TensorFlow Lite): used under the
+  Google APIs Terms of Service and the ML Kit Terms of Service. The models are downloaded by Google Play services on
+  the device; none is bundled.
+
+Fonts: Inter (Text and Display) by The Inter Project Authors, SIL Open Font License 1.1, bundled in
+core/designsystem/src/main/res/font/. License text: third_party/Inter-LICENSE.txt
+https://github.com/rsms/inter

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editor_tab_video">Video</string>
+    <string name="editor_title_video">VIDEO</string>
+    <string name="editor_video_play">Play</string>
+    <string name="editor_video_pause">Pause</string>
+    <string name="editor_video_saving">Saving Video…</string>
+    <string name="editor_revert_message_video">All edits made to this video will be removed.</string>
+    <string name="editor_save_failed_message_video">The video could not be saved. Try again.</string>
+</resources>

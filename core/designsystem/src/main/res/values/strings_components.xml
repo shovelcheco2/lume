@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_collapse_section">Collapse section</string>
+    <string name="ds_expand_section">Expand section</string>
+    <string name="ds_play">Play</string>
+    <string name="ds_favorite">Favorite</string>
+    <string name="ds_live">Live</string>
+    <string name="ds_selected">Selected</string>
+    <string name="ds_not_selected">Not selected</string>
+    <string name="ds_locked">Locked</string>
+    <string name="ds_close">Close</string>
+    <string name="ds_back">Back</string>
+    <string name="ds_sheet_handle">Sheet handle</string>
+    <string name="ds_on">On</string>
+    <string name="ds_off">Off</string>
+    <string name="ds_more_options">More options</string>
+</resources>

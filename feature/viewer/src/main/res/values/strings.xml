@@ -1,0 +1,54 @@
+<resources>
+    <string name="viewer_today">Today</string>
+    <string name="viewer_yesterday">Yesterday</string>
+    <string name="viewer_back">Back</string>
+    <string name="viewer_more">More</string>
+    <string name="viewer_share">Share</string>
+    <string name="viewer_favorite">Favorite</string>
+    <string name="viewer_unfavorite">Unfavorite</string>
+    <string name="viewer_info">Info</string>
+    <string name="viewer_edit">Edit</string>
+    <string name="viewer_delete">Delete</string>
+    <string name="viewer_filmstrip">Thumbnails</string>
+    <string name="viewer_live">LIVE</string>
+    <string name="viewer_live_hint">Touch and hold to play</string>
+
+    <string name="viewer_play">Play</string>
+    <string name="viewer_pause">Pause</string>
+    <string name="viewer_mute">Mute</string>
+    <string name="viewer_unmute">Unmute</string>
+    <string name="viewer_seek">Video position</string>
+
+    <string name="viewer_copy">Copy</string>
+    <string name="viewer_duplicate">Duplicate</string>
+    <string name="viewer_add_to_album">Add to Album</string>
+    <string name="viewer_adjust_date">Adjust Date &amp; Time</string>
+    <string name="viewer_adjust_location">Adjust Location</string>
+    <string name="viewer_hide">Hide</string>
+    <string name="viewer_wallpaper">Use as Wallpaper</string>
+    <string name="viewer_open_with">Open With…</string>
+    <string name="viewer_speed">Playback Speed</string>
+    <string name="viewer_speed_value">%1$s×</string>
+    <string name="viewer_pip">Picture in Picture</string>
+    <string name="viewer_share_chooser">Share with</string>
+    <string name="viewer_open_chooser">Open with</string>
+    <string name="viewer_copied">Copied</string>
+
+    <string name="viewer_add_caption">Add a Caption</string>
+    <string name="viewer_no_camera">No camera information</string>
+    <string name="viewer_video">Video</string>
+    <string name="viewer_megapixels">%1$s MP</string>
+    <string name="viewer_fps">%1$s FPS</string>
+    <string name="viewer_date_at">%1$s at %2$s</string>
+    <string name="viewer_unhide">Unhide</string>
+    <string name="viewer_people">People</string>
+    <string name="viewer_add_name">Add Name</string>
+    <string name="viewer_open_map">Open in Map</string>
+    <string name="viewer_wallpaper_home">Home Screen</string>
+    <string name="viewer_wallpaper_lock">Lock Screen</string>
+    <string name="viewer_wallpaper_both">Both</string>
+    <string name="viewer_wallpaper_cancel">Cancel</string>
+    <string name="viewer_wallpaper_done">Wallpaper set</string>
+    <string name="viewer_wallpaper_failed">Couldn’t set the wallpaper</string>
+    <string name="viewer_filmstrip_item">Item %1$d of %2$d</string>
+</resources>

@@ -1,0 +1,82 @@
+<resources>
+    <string name="library_title">Library</string>
+    <string name="library_years">Years</string>
+    <string name="library_months">Months</string>
+    <string name="library_all">All</string>
+    <string name="library_select">Select</string>
+    <string name="library_cancel">Cancel</string>
+    <string name="library_filter">Filter and sort</string>
+    <string name="library_select_items">Select Items</string>
+
+    <plurals name="library_items">
+        <item quantity="one">%1$s Item</item>
+        <item quantity="other">%1$s Items</item>
+    </plurals>
+    <plurals name="library_photos">
+        <item quantity="one">%1$s Photo</item>
+        <item quantity="other">%1$s Photos</item>
+    </plurals>
+    <plurals name="library_videos">
+        <item quantity="one">%1$s Video</item>
+        <item quantity="other">%1$s Videos</item>
+    </plurals>
+    <plurals name="library_favorites">
+        <item quantity="one">%1$s Favorite</item>
+        <item quantity="other">%1$s Favorites</item>
+    </plurals>
+    <plurals name="library_screenshots">
+        <item quantity="one">%1$s Screenshot</item>
+        <item quantity="other">%1$s Screenshots</item>
+    </plurals>
+    <plurals name="library_selected">
+        <item quantity="one">%1$s Selected</item>
+        <item quantity="other">%1$s Selected</item>
+    </plurals>
+
+    <string name="library_sort_captured">Sort by Date Captured</string>
+    <string name="library_sort_added">Sort by Recently Added</string>
+    <string name="library_filter_section">Filter</string>
+    <string name="library_filter_all">All Items</string>
+    <string name="library_filter_favorites">Favorites</string>
+    <string name="library_filter_photos">Photos</string>
+    <string name="library_filter_videos">Videos</string>
+    <string name="library_filter_edited">Edited</string>
+    <string name="library_filter_screenshots">Screenshots</string>
+    <string name="library_filter_no_album">Not in Any Album</string>
+    <string name="library_show">Show:</string>
+    <string name="library_view_section">View Options</string>
+    <string name="library_zoom_in">Zoom In</string>
+    <string name="library_zoom_out">Zoom Out</string>
+    <string name="library_aspect_grid">Aspect Ratio Grid</string>
+
+    <string name="library_share">Share</string>
+    <string name="library_favorite">Favorite</string>
+    <string name="library_unfavorite">Unfavorite</string>
+    <string name="library_hide">Hide</string>
+    <string name="library_slideshow">Slideshow</string>
+    <string name="library_delete">Delete</string>
+    <string name="library_share_chooser">Share with</string>
+
+    <string name="library_denied_title">Allow access to your photos</string>
+    <string name="library_denied_body">Lume shows the photos and videos stored on this device. Nothing leaves the device.</string>
+    <string name="library_denied_button">Allow Access</string>
+    <string name="library_denied_settings">Open Settings</string>
+    <string name="library_limited">Limited access</string>
+    <string name="library_limited_manage">Manage</string>
+    <string name="library_empty_title">No Photos or Videos</string>
+    <string name="library_empty_body">Photos and videos you take or download will appear here.</string>
+    <string name="library_empty_filter">No items match the filter</string>
+
+    <string name="library_photo">Photo</string>
+    <string name="library_video">Video</string>
+    <string name="library_search">Search</string>
+    <string name="library_ctx_favorite">Add to Favorites</string>
+    <string name="library_ctx_unfavorite">Remove from Favorites</string>
+    <string name="library_ctx_copy">Copy</string>
+    <string name="library_ctx_duplicate">Duplicate</string>
+    <string name="library_ctx_unhide">Unhide</string>
+    <string name="library_ctx_show_in_library">Show in All Photos</string>
+    <string name="library_ctx_set_cover">Make Key Photo</string>
+    <string name="library_ctx_add_to_album">Add to Album</string>
+    <string name="library_ctx_remove_from_album">Remove from Album</string>
+</resources>

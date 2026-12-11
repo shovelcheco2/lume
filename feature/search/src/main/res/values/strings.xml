@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">Places, dates, text…</string>
+    <string name="search_clear">Clear text</string>
+    <string name="search_close">Close search</string>
+    <string name="search_recent">Recent Searches</string>
+    <string name="search_recent_clear">Clear</string>
+    <string name="search_memories">Memories</string>
+    <string name="search_people">People</string>
+    <string name="search_me">Me</string>
+    <string name="search_places">Places</string>
+    <string name="search_media_types">Media Types</string>
+    <string name="search_photos">Photos</string>
+    <string name="search_albums">Albums</string>
+    <string name="search_text_in_photos">Text in Photos</string>
+    <string name="search_see_all">See All</string>
+    <string name="search_no_results">No Results</string>
+    <string name="search_no_results_body">No results for “%1$s”. Try a new search.</string>
+    <string name="search_empty_library">Search for places, dates, media types, file names, albums and text in photos.</string>
+    <string name="search_indexing">Indexing your library… %1$s of %2$s</string>
+    <string name="search_indexing_waiting">Text and objects in photos are read while the device charges. %1$s of %2$s.</string>
+    <string name="search_photo">Photo</string>
+    <string name="search_video">Video</string>
+    <string name="search_type_photos">Photos</string>
+    <string name="search_type_videos">Videos</string>
+    <string name="search_type_selfies">Selfies</string>
+    <string name="search_type_live">Live Photos</string>
+    <string name="search_type_panoramas">Panoramas</string>
+    <string name="search_type_portraits">Portraits</string>
+    <string name="search_type_screenshots">Screenshots</string>
+    <string name="search_type_screen_recordings">Screen Recordings</string>
+    <string name="search_type_animated">Animated</string>
+    <string name="search_type_favorites">Favorites</string>
+    <plurals name="search_items">
+        <item quantity="one">%1$s item</item>
+        <item quantity="other">%1$s items</item>
+    </plurals>
+    <string name="search_select">Select</string>
+    <string name="search_more">More options</string>
+    <string name="search_back">Back</string>
+    <string name="search_collections">Collections</string>
+    <string name="search_top_results">Top Results</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$s Result</item>
+        <item quantity="other">%1$s Results</item>
+    </plurals>
+    <string name="search_text_found">Text Found in Photos</string>
+    <string name="search_quoted">“%1$s”</string>
+    <string name="search_show_all">Show All (%1$s)</string>
+</resources>

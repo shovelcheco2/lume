@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collections_title">Coleções</string>
+    <string name="collections_more">Mais opções</string>
+    <string name="collections_account">Conta</string>
+
+    <string name="section_memories">Memórias</string>
+    <string name="section_pinned">Fixadas</string>
+    <string name="section_albums">Álbuns</string>
+    <string name="section_people">Pessoas e pets</string>
+    <string name="section_featured">Fotos em destaque</string>
+    <string name="section_recent_days">Dias Recentes</string>
+    <string name="section_trips">Viagens</string>
+    <string name="section_media_types">Tipos de mídia</string>
+    <string name="section_utilities">Mais itens</string>
+
+    <string name="collections_edit">Editar</string>
+    <string name="collections_reorder">Reordenar</string>
+    <string name="collections_show_all">Mostrar Tudo</string>
+    <string name="collections_collapse_all">Contrair Tudo</string>
+    <string name="collections_done">OK</string>
+    <string name="collections_card_small">Cartões pequenos</string>
+    <string name="collections_card_medium">Cartões médios</string>
+    <string name="collections_card_large">Cartões grandes</string>
+
+    <string name="memories_empty_title">Nenhuma memória ainda</string>
+    <string name="memories_empty_body">As memórias aparecem aqui conforme a fototeca cresce.</string>
+    <string name="people_empty_title">Pessoas e pets</string>
+    <string name="people_empty_body">Os rostos aparecem aqui quando a fototeca for analisada.</string>
+    <string name="section_empty">Nenhum item</string>
+    <string name="trips_empty">As viagens aparecem aqui quando houver fotos com localização longe de casa.</string>
+
+    <string name="smart_videos">Vídeos</string>
+    <string name="smart_selfies">Selfies</string>
+    <string name="smart_live">Live Photos</string>
+    <string name="smart_panoramas">Panoramas</string>
+    <string name="smart_screenshots">Capturas de Tela</string>
+    <string name="smart_screen_recordings">Gravações de Tela</string>
+    <string name="smart_animated">Animados</string>
+    <string name="smart_favorites">Favoritos</string>
+    <string name="smart_hidden">Itens Ocultos</string>
+    <string name="smart_deleted">Apagados</string>
+    <string name="smart_imports">Importações</string>
+    <string name="smart_no_album">Em Nenhum Álbum</string>
+    <string name="smart_edited">Editados</string>
+    <string name="smart_duplicates">Duplicatas</string>
+    <string name="smart_map">Lugares</string>
+    <string name="places_empty">Fotos com localização aparecem aqui, agrupadas por cidade.</string>
+    <string name="map_title">Mapa</string>
+    <string name="map_empty">Fotos e vídeos com localização aparecem no mapa.</string>
+    <string name="map_recenter">Mostrar todas as fotos</string>
+    <string name="featured_title">Fotos em destaque</string>
+    <string name="trip_untitled">Viagem</string>
+    <string name="day_today">Hoje</string>
+    <string name="day_yesterday">Ontem</string>
+    <string name="folder_label">Pasta</string>
+
+    <string name="album_new">Novo Álbum</string>
+    <string name="album_new_ellipsis">Novo Álbum…</string>
+    <string name="folder_new">Nova Pasta</string>
+    <string name="album_new_message">Insira um nome para este álbum.</string>
+    <string name="folder_new_message">Insira um nome para esta pasta.</string>
+    <string name="album_rename">Renomear</string>
+    <string name="album_rename_title">Renomear Álbum</string>
+    <string name="folder_rename_title">Renomear Pasta</string>
+    <string name="album_title_placeholder">Título</string>
+    <string name="album_cancel">Cancelar</string>
+    <string name="album_save">Salvar</string>
+    <string name="album_delete">Apagar Álbum</string>
+    <string name="folder_delete">Apagar Pasta</string>
+    <string name="album_delete_title">Apagar o álbum “%1$s”?</string>
+    <string name="album_delete_message">As fotos e os vídeos continuam na fototeca.</string>
+    <string name="folder_delete_title">Apagar a pasta “%1$s”?</string>
+    <string name="folder_delete_message">Os álbuns dentro dela também serão apagados. As fotos e os vídeos continuam na fototeca.</string>
+    <string name="album_pin">Fixar</string>
+    <string name="album_unpin">Desafixar</string>
+    <string name="album_add_to">Adicionar ao Álbum</string>
+    <string name="album_remove_from">Remover do Álbum</string>
+    <string name="album_empty_title">Nenhuma foto ou vídeo</string>
+    <string name="album_empty_body">Adicione itens a este álbum pela Fototeca ou pelo visualizador.</string>
+    <string name="album_picker_empty">Nenhum álbum criado ainda.</string>
+
+    <string name="detail_back">Voltar</string>
+    <string name="detail_select">Selecionar</string>
+    <string name="detail_cancel">Cancelar</string>
+    <string name="detail_slideshow">Iniciar Apresentação</string>
+    <string name="detail_share">Compartilhar</string>
+    <string name="detail_favorite">Favoritar</string>
+    <string name="detail_unhide">Mostrar</string>
+    <string name="detail_hide">Ocultar</string>
+    <string name="detail_recover">Recuperar</string>
+    <string name="detail_delete">Apagar</string>
+    <string name="detail_select_items">Selecionar itens</string>
+    <string name="detail_share_chooser">Compartilhar com</string>
+    <plurals name="detail_items">
+        <item quantity="one">%1$s Item</item>
+        <item quantity="many">%1$s Itens</item>
+        <item quantity="other">%1$s Itens</item>
+    </plurals>
+    <plurals name="detail_selected">
+        <item quantity="one">%1$s Selecionado</item>
+        <item quantity="many">%1$s Selecionados</item>
+        <item quantity="other">%1$s Selecionados</item>
+    </plurals>
+
+    <string name="locked_title">Álbum bloqueado</string>
+    <string name="locked_body">Use a biometria ou o bloqueio de tela para ver “%1$s”.</string>
+    <string name="locked_view">Ver Álbum</string>
+    <string name="locked_prompt_title">Desbloquear “%1$s”</string>
+    <string name="detail_select_all">Selecionar Tudo</string>
+    <string name="detail_deselect_all">Desmarcar Tudo</string>
+    <string name="detail_close_selection">Fechar seleção</string>
+    <string name="detail_unfavorite">Remover dos Favoritos</string>
+    <plurals name="detail_selected_photos">
+        <item quantity="one">%1$s Foto Selecionada</item>
+        <item quantity="other">%1$s Fotos Selecionadas</item>
+    </plurals>
+    <plurals name="detail_selected_videos">
+        <item quantity="one">%1$s Vídeo Selecionado</item>
+        <item quantity="other">%1$s Vídeos Selecionados</item>
+    </plurals>
+    <plurals name="detail_selected_items">
+        <item quantity="one">%1$s Item Selecionado</item>
+        <item quantity="other">%1$s Itens Selecionados</item>
+    </plurals>
+    <string name="hidden_export">Exportar</string>
+    <string name="hidden_export_folder">Exportar para Pasta…</string>
+    <string name="hidden_export_zip">Exportar como ZIP…</string>
+    <string name="hidden_export_zip_name">Itens Ocultos do Lume.zip</string>
+    <string name="hidden_export_done_title">Exportação concluída</string>
+    <plurals name="hidden_export_done">
+        <item quantity="one">%1$s arquivo foi copiado. Os itens continuam ocultos no Lume.</item>
+        <item quantity="other">%1$s arquivos foram copiados. Os itens continuam ocultos no Lume.</item>
+    </plurals>
+    <string name="hidden_export_failed_title">Nada foi exportado</string>
+    <string name="hidden_export_failed">Não foi possível gravar no local escolhido.</string>
+    <string name="hidden_note_title">Itens ocultos ficam só no Lume</string>
+    <string name="hidden_note_body">Os arquivos ocultos ficam guardados apenas dentro do Lume: outros apps de galeria e o backup do Google Fotos não os veem. Desinstalar o Lume ou usar “Limpar dados” apaga esses itens. Para ter uma cópia, use Exportar no menu •••.</string>
+    <string name="hidden_note_ok">Entendi</string>
+    <plurals name="hidden_legacy_banner">
+        <item quantity="one">%1$s item ainda visível em outros apps · Proteger</item>
+        <item quantity="other">%1$s itens ainda visíveis em outros apps · Proteger</item>
+    </plurals>
+    <string name="detail_ok">OK</string>
+    <plurals name="album_delete_or_remove_photos">
+        <item quantity="one">Deseja apagar esta foto ou removê-la deste álbum?</item>
+        <item quantity="many">Deseja apagar estas %s fotos ou removê-las deste álbum?</item>
+        <item quantity="other">Deseja apagar estas %s fotos ou removê-las deste álbum?</item>
+    </plurals>
+    <plurals name="album_delete_or_remove_videos">
+        <item quantity="one">Deseja apagar este vídeo ou removê-lo deste álbum?</item>
+        <item quantity="many">Deseja apagar estes %s vídeos ou removê-los deste álbum?</item>
+        <item quantity="other">Deseja apagar estes %s vídeos ou removê-los deste álbum?</item>
+    </plurals>
+    <plurals name="album_delete_or_remove_items">
+        <item quantity="one">Deseja apagar este item ou removê-lo deste álbum?</item>
+        <item quantity="many">Deseja apagar estes %s itens ou removê-los deste álbum?</item>
+        <item quantity="other">Deseja apagar estes %s itens ou removê-los deste álbum?</item>
+    </plurals>
+    <plurals name="collections_syncing">
+        <item quantity="one">Sincronizando %s item…</item>
+        <item quantity="many">Sincronizando %s itens…</item>
+        <item quantity="other">Sincronizando %s itens…</item>
+    </plurals>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_close">Fechar</string>
+    <string name="profile_name_placeholder">Seu nome</string>
+    <string name="profile_name_edit">Editar nome</string>
+    <string name="profile_counts">%1$s, %2$s</string>
+    <plurals name="profile_photos">
+        <item quantity="one">%s Foto</item>
+        <item quantity="many">%s Fotos</item>
+        <item quantity="other">%s Fotos</item>
+    </plurals>
+    <plurals name="profile_videos">
+        <item quantity="one">%s Vídeo</item>
+        <item quantity="many">%s Vídeos</item>
+        <item quantity="other">%s Vídeos</item>
+    </plurals>
+    <string name="profile_storage">Armazenado neste aparelho</string>
+    <string name="profile_viewing">Opções de visualização</string>
+    <string name="profile_autoplay_motion">Reprodução Automática de Movimento</string>
+    <string name="profile_loop_videos">Vídeos em Loop</string>
+    <string name="profile_full_hdr">Ver HDR Completo</string>
+    <string name="profile_full_hdr_footer">Ajusta a tela automaticamente para mostrar o alcance dinâmico completo (HDR) das fotos.</string>
+    <string name="profile_highlights">Destaques</string>
+    <string name="profile_show_featured">Mostrar Conteúdo em Destaque</string>
+    <string name="profile_show_featured_footer">Permita que Fotos e Memórias em Destaque apareçam automaticamente neste dispositivo.</string>
+    <string name="profile_show_holidays">Mostrar Eventos de Feriados</string>
+    <string name="profile_show_holidays_footer">Permita que eventos recentes de datas comemorativas do seu país ou região de origem apareçam automaticamente neste dispositivo.</string>
+    <string name="album_add_photos">Adicionar Fotos</string>
+    <string name="album_add">Adicionar</string>
+    <string name="detail_filter">Filtrar</string>
+    <string name="detail_search">Buscar</string>
+    <string name="add_photos_photo">Foto</string>
+    <string name="add_photos_video">Vídeo</string>
+    <string name="profile_reset_memories">Redefinir Memórias Sugeridas</string>
+    <string name="profile_reset_memories_footer">Memórias que você pediu para mostrar menos ou não mostrar voltam a ser sugeridas.</string>
+    <string name="profile_reset_memories_title">Redefinir Memórias Sugeridas?</string>
+    <string name="profile_reset_memories_body">As memórias bloqueadas voltarão a aparecer e as sugestões deixarão de considerar o que você pediu para mostrar menos.</string>
+    <string name="profile_reset">Redefinir</string>
+    <string name="profile_reset_people">Redefinir Pessoas e Animais</string>
+    <string name="profile_reset_people_footer">Nomes e agrupamentos de pessoas e animais são esquecidos e os rostos são agrupados de novo.</string>
+    <string name="profile_reset_people_title">Redefinir Pessoas e Animais?</string>
+    <string name="profile_reset_people_body">Os nomes, os favoritos e os agrupamentos que você fez serão esquecidos, e os rostos serão agrupados de novo a partir do zero. As fotos não são alteradas.</string>
+    <string name="people_merge">Juntar Pessoas</string>
+    <string name="people_merge_title">Juntar estas pessoas?</string>
+    <string name="people_merge_message">Elas passam a ser uma só pessoa, com todas as fotos juntas.</string>
+    <string name="people_merge_action">Juntar</string>
+    <string name="profile_reset_cancel">Cancelar</string>
+    <string name="detail_show_summary">Mostrar Resumo</string>
+    <string name="detail_show_all">Mostrar Tudo</string>
+    <string name="person_add_name">Adicionar Nome</string>
+    <string name="person_name_title">Adicionar Nome</string>
+    <string name="person_name_placeholder">Nome</string>
+    <string name="person_rename">Renomear</string>
+    <string name="person_favorite">Favoritar</string>
+    <string name="person_unfavorite">Remover dos Favoritos</string>
+    <string name="person_remove_menu">Remover de Pessoas e pets</string>
+    <string name="person_remove_title">Remover %1$s de Pessoas e pets?</string>
+    <string name="person_remove_unnamed">esta pessoa</string>
+    <string name="person_remove_message">As fotos continuam na fototeca. Os rostos dela não voltam como uma pessoa nova.</string>
+    <string name="person_remove">Remover</string>
+    <string name="person_not_this">Isto Não É %1$s</string>
+    <string name="person_not_this_unnamed">Não É Esta Pessoa</string>
+    <string name="person_this_is_me">Este Sou Eu</string>
+    <string name="person_not_me">Este Não Sou Eu</string>
+    <string name="person_me_caption">Eu</string>
+    <string name="person_key_photo">Usar Como Foto Principal</string>
+    <plurals name="people_analyzing">
+        <item quantity="one">Analisando %1$s foto…</item>
+        <item quantity="other">Analisando %1$s fotos…</item>
+    </plurals>
+    <string name="duplicates_title">Duplicatas</string>
+    <string name="duplicates_explainer">Juntar mantém a foto de maior qualidade e junta os dados relevantes. As outras vão para Apagados.</string>
+    <string name="duplicates_merge">Juntar</string>
+    <string name="duplicates_merge_all">Juntar Tudo</string>
+    <string name="duplicates_more">Mais</string>
+    <string name="duplicates_empty_title">Nenhuma Duplicata</string>
+    <string name="duplicates_empty_body">As cópias de fotos e vídeos aparecem aqui.</string>
+    <string name="duplicates_dimensions">%1$d × %2$d</string>
+    <string name="picker_tab_library">Fototeca</string>
+    <string name="picker_back">Voltar</string>
+    <string name="picker_add">Adicionar</string>
+    <string name="picker_select_one">Selecione um item</string>
+    <string name="picker_permission_title">Acesso às fotos</string>
+    <string name="picker_permission_body">Permita o acesso às fotos e vídeos para escolher o que enviar ao outro app.</string>
+    <string name="picker_permission_allow">Permitir Acesso</string>
+</resources>

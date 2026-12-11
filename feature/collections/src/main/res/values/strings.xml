@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collections_title">Collections</string>
+    <string name="collections_more">More options</string>
+    <string name="collections_account">Account</string>
+
+    <string name="section_memories">Memories</string>
+    <string name="section_pinned">Pinned</string>
+    <string name="section_albums">Albums</string>
+    <string name="section_people">People &amp; Pets</string>
+    <string name="section_featured">Featured Photos</string>
+    <string name="section_recent_days">Recent Days</string>
+    <string name="section_trips">Trips</string>
+    <string name="section_media_types">Media Types</string>
+    <string name="section_utilities">Utilities</string>
+
+    <string name="collections_edit">Edit</string>
+    <string name="collections_reorder">Reorder</string>
+    <string name="collections_show_all">Show All</string>
+    <string name="collections_collapse_all">Collapse All</string>
+    <string name="collections_done">Done</string>
+    <string name="collections_card_small">Small cards</string>
+    <string name="collections_card_medium">Medium cards</string>
+    <string name="collections_card_large">Large cards</string>
+
+    <string name="memories_empty_title">No Memories Yet</string>
+    <string name="memories_empty_body">Memories appear here as your library grows.</string>
+    <string name="people_empty_title">People &amp; Pets</string>
+    <string name="people_empty_body">Faces appear here once your library has been analyzed.</string>
+    <string name="section_empty">No items</string>
+    <string name="trips_empty">Trips appear here when there are photos with locations away from home.</string>
+
+    <string name="smart_videos">Videos</string>
+    <string name="smart_selfies">Selfies</string>
+    <string name="smart_live">Live Photos</string>
+    <string name="smart_panoramas">Panoramas</string>
+    <string name="smart_screenshots">Screenshots</string>
+    <string name="smart_screen_recordings">Screen Recordings</string>
+    <string name="smart_animated">Animated</string>
+    <string name="smart_favorites">Favorites</string>
+    <string name="smart_hidden">Hidden</string>
+    <string name="smart_deleted">Recently Deleted</string>
+    <string name="smart_imports">Imports</string>
+    <string name="smart_no_album">Not in an Album</string>
+    <string name="smart_edited">Edited</string>
+    <string name="smart_duplicates">Duplicates</string>
+    <string name="smart_map">Places</string>
+    <string name="places_empty">Photos with a location appear here, grouped by city.</string>
+    <string name="map_title">Map</string>
+    <string name="map_empty">Photos and videos with a location appear on the map.</string>
+    <string name="map_recenter">Show all photos</string>
+    <string name="featured_title">Featured Photos</string>
+    <string name="trip_untitled">Trip</string>
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="folder_label">Folder</string>
+
+    <string name="album_new">New Album</string>
+    <string name="album_new_ellipsis">New Album…</string>
+    <string name="folder_new">New Folder</string>
+    <string name="album_new_message">Enter a name for this album.</string>
+    <string name="folder_new_message">Enter a name for this folder.</string>
+    <string name="album_rename">Rename</string>
+    <string name="album_rename_title">Rename Album</string>
+    <string name="folder_rename_title">Rename Folder</string>
+    <string name="album_title_placeholder">Title</string>
+    <string name="album_cancel">Cancel</string>
+    <string name="album_save">Save</string>
+    <string name="album_delete">Delete Album</string>
+    <string name="folder_delete">Delete Folder</string>
+    <string name="album_delete_title">Delete the album “%1$s”?</string>
+    <string name="album_delete_message">The photos and videos stay in your library.</string>
+    <string name="folder_delete_title">Delete the folder “%1$s”?</string>
+    <string name="folder_delete_message">The albums inside it are deleted too. The photos and videos stay in your library.</string>
+    <string name="album_pin">Pin</string>
+    <string name="album_unpin">Unpin</string>
+    <string name="album_add_to">Add to Album</string>
+    <string name="album_remove_from">Remove from Album</string>
+    <string name="album_empty_title">No Photos or Videos</string>
+    <string name="album_empty_body">Add items to this album from the Library or the viewer.</string>
+    <string name="album_picker_empty">No albums yet.</string>
+
+    <string name="detail_back">Back</string>
+    <string name="detail_select">Select</string>
+    <string name="detail_cancel">Cancel</string>
+    <string name="detail_slideshow">Start Slideshow</string>
+    <string name="detail_share">Share</string>
+    <string name="detail_favorite">Favorite</string>
+    <string name="detail_unhide">Unhide</string>
+    <string name="detail_hide">Hide</string>
+    <string name="detail_recover">Recover</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_select_items">Select Items</string>
+    <string name="detail_share_chooser">Share with</string>
+    <plurals name="detail_items">
+        <item quantity="one">%1$s Item</item>
+        <item quantity="other">%1$s Items</item>
+    </plurals>
+    <plurals name="detail_selected">
+        <item quantity="one">%1$s Selected</item>
+        <item quantity="other">%1$s Selected</item>
+    </plurals>
+
+    <string name="locked_title">Album Locked</string>
+    <string name="locked_body">Use biometrics or your screen lock to view “%1$s”.</string>
+    <string name="locked_view">View Album</string>
+    <string name="locked_prompt_title">Unlock “%1$s”</string>
+    <string name="detail_select_all">Select All</string>
+    <string name="detail_deselect_all">Deselect All</string>
+    <string name="detail_close_selection">Close selection</string>
+    <string name="detail_unfavorite">Remove from Favorites</string>
+    <plurals name="detail_selected_photos">
+        <item quantity="one">%1$s Photo Selected</item>
+        <item quantity="other">%1$s Photos Selected</item>
+    </plurals>
+    <plurals name="detail_selected_videos">
+        <item quantity="one">%1$s Video Selected</item>
+        <item quantity="other">%1$s Videos Selected</item>
+    </plurals>
+    <plurals name="detail_selected_items">
+        <item quantity="one">%1$s Item Selected</item>
+        <item quantity="other">%1$s Items Selected</item>
+    </plurals>
+    <string name="hidden_export">Export</string>
+    <string name="hidden_export_folder">Export to Folder…</string>
+    <string name="hidden_export_zip">Export as ZIP…</string>
+    <string name="hidden_export_zip_name">Lume Hidden Items.zip</string>
+    <string name="hidden_export_done_title">Export Complete</string>
+    <plurals name="hidden_export_done">
+        <item quantity="one">%1$s file was copied. The items stay hidden in Lume.</item>
+        <item quantity="other">%1$s files were copied. The items stay hidden in Lume.</item>
+    </plurals>
+    <string name="hidden_export_failed_title">Nothing Was Exported</string>
+    <string name="hidden_export_failed">Lume could not write to the chosen location.</string>
+    <string name="hidden_note_title">Hidden Items Live Only in Lume</string>
+    <string name="hidden_note_body">Hidden files are kept only inside Lume: other gallery apps and the Google Photos backup cannot see them. Uninstalling Lume or using “Clear data” deletes them. To keep a copy, use Export in the ••• menu.</string>
+    <string name="hidden_note_ok">Got It</string>
+    <plurals name="hidden_legacy_banner">
+        <item quantity="one">%1$s item still visible in other apps · Protect</item>
+        <item quantity="other">%1$s items still visible in other apps · Protect</item>
+    </plurals>
+    <string name="detail_ok">OK</string>
+    <plurals name="album_delete_or_remove_photos">
+        <item quantity="one">Do you want to delete this photo or remove it from this album?</item>
+        <item quantity="other">Do you want to delete these %s photos or remove them from this album?</item>
+    </plurals>
+    <plurals name="album_delete_or_remove_videos">
+        <item quantity="one">Do you want to delete this video or remove it from this album?</item>
+        <item quantity="other">Do you want to delete these %s videos or remove them from this album?</item>
+    </plurals>
+    <plurals name="album_delete_or_remove_items">
+        <item quantity="one">Do you want to delete this item or remove it from this album?</item>
+        <item quantity="other">Do you want to delete these %s items or remove them from this album?</item>
+    </plurals>
+    <plurals name="collections_syncing">
+        <item quantity="one">Syncing %s item…</item>
+        <item quantity="other">Syncing %s items…</item>
+    </plurals>
+    <string name="profile_title">Profile</string>
+    <string name="profile_close">Close</string>
+    <string name="profile_name_placeholder">Your name</string>
+    <string name="profile_name_edit">Edit name</string>
+    <string name="profile_counts">%1$s, %2$s</string>
+    <plurals name="profile_photos">
+        <item quantity="one">%s Photo</item>
+        <item quantity="other">%s Photos</item>
+    </plurals>
+    <plurals name="profile_videos">
+        <item quantity="one">%s Video</item>
+        <item quantity="other">%s Videos</item>
+    </plurals>
+    <string name="profile_storage">Stored on this device</string>
+    <string name="profile_viewing">Viewing Options</string>
+    <string name="profile_autoplay_motion">Auto-Play Motion</string>
+    <string name="profile_loop_videos">Loop Videos</string>
+    <string name="profile_full_hdr">View Full HDR</string>
+    <string name="profile_full_hdr_footer">Automatically adjust the display to show the complete dynamic range (HDR) of photos.</string>
+    <string name="profile_highlights">Featured Content</string>
+    <string name="profile_show_featured">Show Featured Content</string>
+    <string name="profile_show_featured_footer">Allow featured photos and memories to appear automatically on this device.</string>
+    <string name="profile_show_holidays">Show Holiday Events</string>
+    <string name="profile_show_holidays_footer">Allow recent holiday events for your home country or region to appear automatically on this device.</string>
+    <string name="album_add_photos">Add Photos</string>
+    <string name="album_add">Add</string>
+    <string name="detail_filter">Filter</string>
+    <string name="detail_search">Search</string>
+    <string name="add_photos_photo">Photo</string>
+    <string name="add_photos_video">Video</string>
+    <string name="profile_reset_memories">Reset Suggested Memories</string>
+    <string name="profile_reset_memories_footer">Memories you asked to feature less or never show are suggested again.</string>
+    <string name="profile_reset_memories_title">Reset Suggested Memories?</string>
+    <string name="profile_reset_memories_body">Blocked memories will appear again and suggestions will no longer account for what you asked to feature less.</string>
+    <string name="profile_reset">Reset</string>
+    <string name="profile_reset_people">Reset People &amp; Pets</string>
+    <string name="profile_reset_people_footer">Names and groupings of people and pets are forgotten and faces are grouped again.</string>
+    <string name="profile_reset_people_title">Reset People &amp; Pets?</string>
+    <string name="profile_reset_people_body">The names, favorites and groupings you made will be forgotten, and faces will be grouped again from scratch. Your photos are not changed.</string>
+    <string name="people_merge">Merge People</string>
+    <string name="people_merge_title">Merge These People?</string>
+    <string name="people_merge_message">They become one person, with all their photos together.</string>
+    <string name="people_merge_action">Merge</string>
+    <string name="profile_reset_cancel">Cancel</string>
+    <string name="detail_show_summary">Show Summary</string>
+    <string name="detail_show_all">Show All</string>
+    <string name="person_add_name">Add Name</string>
+    <string name="person_name_title">Add Name</string>
+    <string name="person_name_placeholder">Name</string>
+    <string name="person_rename">Rename</string>
+    <string name="person_favorite">Favorite</string>
+    <string name="person_unfavorite">Unfavorite</string>
+    <string name="person_remove_menu">Remove from People &amp; Pets</string>
+    <string name="person_remove_title">Remove %1$s from People &amp; Pets?</string>
+    <string name="person_remove_unnamed">this person</string>
+    <string name="person_remove_message">The photos stay in your library. Their faces will not come back as someone new.</string>
+    <string name="person_remove">Remove</string>
+    <string name="person_not_this">This Is Not %1$s</string>
+    <string name="person_not_this_unnamed">Not This Person</string>
+    <string name="person_this_is_me">This Is Me</string>
+    <string name="person_not_me">This Is Not Me</string>
+    <string name="person_me_caption">Me</string>
+    <string name="person_key_photo">Make Key Photo</string>
+    <plurals name="people_analyzing">
+        <item quantity="one">Analyzing %1$s photo…</item>
+        <item quantity="other">Analyzing %1$s photos…</item>
+    </plurals>
+    <string name="duplicates_title">Duplicates</string>
+    <string name="duplicates_explainer">Merge keeps the highest-quality photo and combines the relevant data. The others go to Recently Deleted.</string>
+    <string name="duplicates_merge">Merge</string>
+    <string name="duplicates_merge_all">Merge All</string>
+    <string name="duplicates_more">More</string>
+    <string name="duplicates_empty_title">No Duplicates</string>
+    <string name="duplicates_empty_body">Copies of photos and videos appear here.</string>
+    <string name="duplicates_dimensions">%1$d × %2$d</string>
+    <string name="picker_tab_library">Library</string>
+    <string name="picker_back">Back</string>
+    <string name="picker_add">Add</string>
+    <string name="picker_select_one">Select an item</string>
+    <string name="picker_permission_title">Photo access</string>
+    <string name="picker_permission_body">Allow access to photos and videos to choose what to send to the other app.</string>
+    <string name="picker_permission_allow">Allow Access</string>
+</resources>

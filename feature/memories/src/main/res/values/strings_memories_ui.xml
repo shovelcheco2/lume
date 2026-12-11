@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memories_ui_title">Memories</string>
+    <string name="memories_ui_generating">Creating memories…</string>
+    <string name="memories_ui_generating_body">Memories show up here as soon as they are ready.</string>
+    <string name="memories_ui_empty_title">No Memories Yet</string>
+    <string name="memories_ui_empty_body">Memories are created automatically from your photos and videos of trips, dates and special moments.</string>
+    <string name="memories_ui_no_favorites">No Favorite Memories</string>
+    <string name="memories_ui_no_favorites_body">Touch and hold a memory and choose Favorite to see it here.</string>
+    <string name="memories_ui_more">More</string>
+    <string name="memories_ui_all">All Memories</string>
+    <string name="memories_ui_favorites">Favorites</string>
+
+    <string name="memories_ui_share">Share</string>
+    <string name="memories_ui_favorite">Favorite</string>
+    <string name="memories_ui_unfavorite">Unfavorite</string>
+    <string name="memories_ui_edit_title">Edit Title</string>
+    <string name="memories_ui_show_less">Feature This Memory Less</string>
+    <string name="memories_ui_never_show">Don’t Show This Memory</string>
+    <string name="memories_ui_never_show_message">This memory won’t appear again. The photos and videos stay in your library.</string>
+    <string name="memories_ui_never_show_action">Don’t Show Memory</string>
+    <string name="memories_ui_delete">Delete Memory</string>
+    <string name="memories_ui_delete_message">The photos and videos of this memory stay in your library.</string>
+    <string name="memories_ui_cancel">Cancel</string>
+    <string name="memories_ui_save">Save</string>
+    <string name="memories_ui_ok">OK</string>
+
+    <string name="memories_ui_close">Close</string>
+    <string name="memories_ui_play">Play</string>
+    <string name="memories_ui_pause">Pause</string>
+    <string name="memories_ui_music">Music</string>
+    <string name="memories_ui_looks">Looks</string>
+    <string name="memories_ui_duration">Duration</string>
+    <string name="memories_ui_duration_short">Short</string>
+    <string name="memories_ui_duration_medium">Medium</string>
+    <string name="memories_ui_duration_long">Long</string>
+    <string name="memories_ui_duration_full">Full</string>
+    <string name="memories_ui_look_natural">Natural</string>
+    <string name="memories_ui_look_warm">Warm</string>
+    <string name="memories_ui_look_cool">Cool</string>
+    <string name="memories_ui_look_vivid">Vivid</string>
+    <string name="memories_ui_look_dramatic">Dramatic</string>
+    <string name="memories_ui_look_mono">Black and White</string>
+    <string name="memories_ui_manage_photos">Manage Photos</string>
+    <string name="memories_ui_change_cover">Change Key Photo</string>
+    <string name="memories_ui_choose_cover">Key Photo</string>
+    <string name="memories_ui_save_video">Save as Video</string>
+    <string name="memories_ui_full_videos">Full Videos</string>
+    <string name="memories_ui_full_videos_footer">Videos play to the end instead of a short clip.</string>
+    <string name="memories_ui_done">Done</string>
+    <plurals name="memories_ui_included">
+        <item quantity="one">%1$s of %2$s item included</item>
+        <item quantity="other">%1$s of %2$s items included</item>
+    </plurals>
+    <string name="memories_ui_included_state">Included</string>
+    <string name="memories_ui_excluded_state">Not in memory</string>
+    <string name="memories_ui_cover_state">Key photo</string>
+    <string name="memories_ui_music_auto">Automatic</string>
+    <string name="memories_ui_music_builtin">Lume Soundtracks</string>
+    <string name="memories_ui_music_device">Choose from Device…</string>
+
+    <string name="memories_ui_exporting">Saving Video…</string>
+    <string name="memories_ui_exporting_share">Preparing Video…</string>
+    <string name="memories_ui_saved">Video Saved</string>
+    <string name="memories_ui_saved_message">The video of “%1$s” is in your library, in the Lume album.</string>
+    <string name="memories_ui_failed">Couldn’t Save the Video</string>
+    <string name="memories_ui_failed_message">Try again or pick a shorter duration.</string>
+    <string name="memories_ui_share_chooser">Share memory</string>
+    <string name="memories_ui_sound">Sound</string>
+    <string name="memories_ui_mixes">Looks and music</string>
+    <string name="memories_ui_close_mixes">Close looks</string>
+</resources>

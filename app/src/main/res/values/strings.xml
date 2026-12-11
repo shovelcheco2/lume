@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">Lume</string>
+    <string name="launcher_name_photos">Lume</string>
+    <string name="launcher_name_gallery">Gallery</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_collections">Collections</string>
+    <string name="action_search">Search</string>
+    <string name="debug_media_title">Media (debug)</string>
+    <string name="debug_media_permission">Permission: %1$s</string>
+    <string name="debug_media_counts">Items %1$d · photos %2$d · videos %3$d · favorites %4$d · hidden %5$d · deleted %6$d · motion %7$d · live %8$d · months %9$d · albums %10$d</string>
+    <string name="debug_media_sync">Last sync: %1$s (%2$d ms, full=%3$b, +%4$d ~%5$d −%6$d)</string>
+    <string name="debug_media_timing">First load: %1$d ms · first page: %2$d ms · %3$s</string>
+    <string name="debug_media_request">Request access</string>
+    <string name="debug_media_full_sync">Full sync</string>
+    <string name="vault_hide_message_photo">This photo will be hidden, but you can find it in the Hidden album. It disappears from other gallery apps and from the Google Photos backup.</string>
+    <string name="vault_hide_message_video">This video will be hidden, but you can find it in the Hidden album. It disappears from other gallery apps and from the Google Photos backup.</string>
+    <string name="vault_hide_message_photos">These photos will be hidden, but you can find them in the Hidden album. They disappear from other gallery apps and from the Google Photos backup.</string>
+    <string name="vault_hide_message_videos">These videos will be hidden, but you can find them in the Hidden album. They disappear from other gallery apps and from the Google Photos backup.</string>
+    <string name="vault_hide_message_items">These items will be hidden, but you can find them in the Hidden album. They disappear from other gallery apps and from the Google Photos backup.</string>
+    <string name="vault_protect_message">These items are already hidden in Lume, but other gallery apps and the Google Photos backup can still see them. Protecting them moves the files into Lume.</string>
+    <plurals name="vault_hide_photos">
+        <item quantity="one">Hide Photo</item>
+        <item quantity="other">Hide %1$s Photos</item>
+    </plurals>
+    <plurals name="vault_hide_videos">
+        <item quantity="one">Hide Video</item>
+        <item quantity="other">Hide %1$s Videos</item>
+    </plurals>
+    <plurals name="vault_hide_items">
+        <item quantity="one">Hide Item</item>
+        <item quantity="other">Hide %1$s Items</item>
+    </plurals>
+    <plurals name="vault_protect_items">
+        <item quantity="one">Protect Item</item>
+        <item quantity="other">Protect %1$s Items</item>
+    </plurals>
+    <string name="vault_unhide_message_one">This item will go back to the Library and be visible in other apps.</string>
+    <string name="vault_unhide_message_other">These items will go back to the Library and be visible in other apps.</string>
+    <plurals name="vault_unhide_photos">
+        <item quantity="one">Unhide Photo</item>
+        <item quantity="other">Unhide %1$s Photos</item>
+    </plurals>
+    <plurals name="vault_unhide_videos">
+        <item quantity="one">Unhide Video</item>
+        <item quantity="other">Unhide %1$s Videos</item>
+    </plurals>
+    <plurals name="vault_unhide_items">
+        <item quantity="one">Unhide Item</item>
+        <item quantity="other">Unhide %1$s Items</item>
+    </plurals>
+    <string name="vault_delete_message_one">This hidden item will be deleted for good. Hidden items do not go to Recently Deleted.</string>
+    <string name="vault_delete_message_other">These hidden items will be deleted for good. Hidden items do not go to Recently Deleted.</string>
+    <plurals name="vault_delete_photos">
+        <item quantity="one">Delete Photo</item>
+        <item quantity="other">Delete %1$s Photos</item>
+    </plurals>
+    <plurals name="vault_delete_videos">
+        <item quantity="one">Delete Video</item>
+        <item quantity="other">Delete %1$s Videos</item>
+    </plurals>
+    <plurals name="vault_delete_items">
+        <item quantity="one">Delete Item</item>
+        <item quantity="other">Delete %1$s Items</item>
+    </plurals>
+    <string name="vault_working_hide">Hiding…</string>
+    <string name="vault_working_unhide">Unhiding…</string>
+    <string name="vault_working_message">Keep Lume open until it finishes.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_denied_title">Nothing Was Hidden</string>
+    <string name="vault_denied_message">Without permission to delete the originals, they would stay visible in other apps. The items remain in the Library.</string>
+    <string name="vault_partial_title">Some Items Were Not Hidden</string>
+    <plurals name="vault_copy_failed">
+        <item quantity="one">%1$s item could not be copied safely and is still visible.</item>
+        <item quantity="other">%1$s items could not be copied safely and are still visible.</item>
+    </plurals>
+    <plurals name="vault_kept_visible">
+        <item quantity="one">%1$s item is still visible because its original was not deleted.</item>
+        <item quantity="other">%1$s items are still visible because their originals were not deleted.</item>
+    </plurals>
+    <string name="vault_undecided">Lume could not confirm whether some originals were deleted. It checks again the next time it opens.</string>
+    <string name="vault_restore_failed_title">Some Items Are Still Hidden</string>
+    <plurals name="vault_restore_failed">
+        <item quantity="one">%1$s item could not go back to the Library. Check the free space and try again.</item>
+        <item quantity="other">%1$s items could not go back to the Library. Check the free space and try again.</item>
+    </plurals>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_favorites">Favorites</string>
+    <string name="shortcut_recents">Recents</string>
+    <string name="shortcut_memories">Memories</string>
+    <string name="widget_featured_name">Featured Photos</string>
+    <string name="widget_featured_description">A memory or featured photo that changes throughout the day.</string>
+    <string name="widget_featured_title">Featured</string>
+    <string name="widget_featured_empty">Open Lume to see your featured photos.</string>
+</resources>

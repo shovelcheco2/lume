@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memory_on_this_day">On This Day</string>
+    <string name="memory_trip">Trip</string>
+    <string name="memory_trip_subtitle">Trip in %1$d</string>
+    <string name="memory_weekend">Weekend</string>
+    <string name="memory_weekend_in">Weekend in %1$s</string>
+    <string name="memory_month">%1$s %2$d</string>
+    <string name="memory_year">%1$d in Photos</string>
+    <string name="memory_holiday">%1$s %2$d</string>
+    <string name="memory_holiday_new_year">New Year</string>
+    <string name="memory_holiday_carnival">Carnival</string>
+    <string name="memory_holiday_good_friday">Good Friday</string>
+    <string name="memory_holiday_easter">Easter</string>
+    <string name="memory_holiday_tiradentes">Tiradentes Day</string>
+    <string name="memory_holiday_labour">Labour Day</string>
+    <string name="memory_holiday_corpus_christi">Corpus Christi</string>
+    <string name="memory_holiday_independence">Independence Day</string>
+    <string name="memory_holiday_aparecida">Our Lady of Aparecida</string>
+    <string name="memory_holiday_all_souls">All Souls\' Day</string>
+    <string name="memory_holiday_republic">Republic Day</string>
+    <string name="memory_holiday_black_consciousness">Black Consciousness Day</string>
+    <string name="memory_holiday_christmas">Christmas</string>
+</resources>

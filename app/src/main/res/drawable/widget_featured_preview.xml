@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="22dp" />
+            <gradient android:angle="315" android:startColor="#FFFFB86B" android:endColor="#FF5B8DEF" />
+            <size android:width="160dp" android:height="160dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/widget_scrim" />
+</layer-list>

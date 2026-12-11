@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editor_tab_video">Vídeo</string>
+    <string name="editor_title_video">VÍDEO</string>
+    <string name="editor_video_play">Reproduzir</string>
+    <string name="editor_video_pause">Pausar</string>
+    <string name="editor_video_saving">Salvando Vídeo…</string>
+    <string name="editor_revert_message_video">Todas as edições feitas neste vídeo serão removidas.</string>
+    <string name="editor_save_failed_message_video">O vídeo não pôde ser gravado. Tente novamente.</string>
+</resources>

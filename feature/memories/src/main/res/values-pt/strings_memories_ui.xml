@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memories_ui_title">Memórias</string>
+    <string name="memories_ui_generating">Gerando memórias…</string>
+    <string name="memories_ui_generating_body">As memórias aparecem aqui assim que ficarem prontas.</string>
+    <string name="memories_ui_empty_title">Nenhuma memória ainda</string>
+    <string name="memories_ui_empty_body">Memórias são criadas automaticamente com as suas fotos e vídeos de viagens, datas e momentos especiais.</string>
+    <string name="memories_ui_no_favorites">Nenhuma Memória Favorita</string>
+    <string name="memories_ui_no_favorites_body">Toque e segure uma memória e escolha Favoritar para vê-la aqui.</string>
+    <string name="memories_ui_more">Mais</string>
+    <string name="memories_ui_all">Todas as Memórias</string>
+    <string name="memories_ui_favorites">Favoritas</string>
+
+    <string name="memories_ui_share">Compartilhar</string>
+    <string name="memories_ui_favorite">Favoritar</string>
+    <string name="memories_ui_unfavorite">Desfavoritar</string>
+    <string name="memories_ui_edit_title">Editar Título</string>
+    <string name="memories_ui_show_less">Mostrar Menos Memórias Como Esta</string>
+    <string name="memories_ui_never_show">Não Mostrar Esta Memória</string>
+    <string name="memories_ui_never_show_message">Esta memória não aparecerá mais. As fotos e vídeos continuam na Fototeca.</string>
+    <string name="memories_ui_never_show_action">Não Mostrar Memória</string>
+    <string name="memories_ui_delete">Apagar Memória</string>
+    <string name="memories_ui_delete_message">As fotos e vídeos desta memória continuam na Fototeca.</string>
+    <string name="memories_ui_cancel">Cancelar</string>
+    <string name="memories_ui_save">Salvar</string>
+    <string name="memories_ui_ok">OK</string>
+
+    <string name="memories_ui_close">Fechar</string>
+    <string name="memories_ui_play">Reproduzir</string>
+    <string name="memories_ui_pause">Pausar</string>
+    <string name="memories_ui_music">Música</string>
+    <string name="memories_ui_looks">Estilos</string>
+    <string name="memories_ui_duration">Duração</string>
+    <string name="memories_ui_duration_short">Curta</string>
+    <string name="memories_ui_duration_medium">Média</string>
+    <string name="memories_ui_duration_long">Longa</string>
+    <string name="memories_ui_duration_full">Completa</string>
+    <string name="memories_ui_look_natural">Natural</string>
+    <string name="memories_ui_look_warm">Quente</string>
+    <string name="memories_ui_look_cool">Frio</string>
+    <string name="memories_ui_look_vivid">Vívido</string>
+    <string name="memories_ui_look_dramatic">Dramático</string>
+    <string name="memories_ui_look_mono">Preto e Branco</string>
+    <string name="memories_ui_manage_photos">Gerenciar Fotos</string>
+    <string name="memories_ui_change_cover">Alterar Foto Principal</string>
+    <string name="memories_ui_choose_cover">Foto Principal</string>
+    <string name="memories_ui_save_video">Salvar como Vídeo</string>
+    <string name="memories_ui_full_videos">Vídeos Inteiros</string>
+    <string name="memories_ui_full_videos_footer">Os vídeos tocam até o fim em vez de só um trecho.</string>
+    <string name="memories_ui_done">OK</string>
+    <plurals name="memories_ui_included">
+        <item quantity="one">%1$s de %2$s item incluído</item>
+        <item quantity="other">%1$s de %2$s itens incluídos</item>
+    </plurals>
+    <string name="memories_ui_included_state">Incluído</string>
+    <string name="memories_ui_excluded_state">Fora da memória</string>
+    <string name="memories_ui_cover_state">Foto principal</string>
+    <string name="memories_ui_music_auto">Automática</string>
+    <string name="memories_ui_music_builtin">Trilhas do Lume</string>
+    <string name="memories_ui_music_device">Escolher do Aparelho…</string>
+
+    <string name="memories_ui_exporting">Salvando Vídeo…</string>
+    <string name="memories_ui_exporting_share">Preparando Vídeo…</string>
+    <string name="memories_ui_saved">Vídeo Salvo</string>
+    <string name="memories_ui_saved_message">O vídeo de “%1$s” está na Fototeca, no álbum Lume.</string>
+    <string name="memories_ui_failed">Não Foi Possível Salvar o Vídeo</string>
+    <string name="memories_ui_failed_message">Tente de novo ou escolha uma duração menor.</string>
+    <string name="memories_ui_share_chooser">Compartilhar memória</string>
+    <string name="memories_ui_sound">Som</string>
+    <string name="memories_ui_mixes">Estilos e música</string>
+    <string name="memories_ui_close_mixes">Fechar estilos</string>
+</resources>

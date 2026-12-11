@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_title">Buscar</string>
+    <string name="search_placeholder">Lugares, datas, textos…</string>
+    <string name="search_clear">Limpar texto</string>
+    <string name="search_close">Fechar busca</string>
+    <string name="search_recent">Buscas Recentes</string>
+    <string name="search_recent_clear">Limpar</string>
+    <string name="search_memories">Memórias</string>
+    <string name="search_people">Pessoas</string>
+    <string name="search_me">Eu</string>
+    <string name="search_places">Lugares</string>
+    <string name="search_media_types">Tipos de Mídia</string>
+    <string name="search_photos">Fotos</string>
+    <string name="search_albums">Álbuns</string>
+    <string name="search_text_in_photos">Texto em Fotos</string>
+    <string name="search_see_all">Ver Tudo</string>
+    <string name="search_no_results">Nenhum Resultado</string>
+    <string name="search_no_results_body">Não há resultados para “%1$s”. Tente uma nova busca.</string>
+    <string name="search_empty_library">Busque por lugares, datas, tipos de mídia, nomes de arquivos, álbuns e textos nas fotos.</string>
+    <string name="search_indexing">Indexando sua fototeca… %1$s de %2$s</string>
+    <string name="search_indexing_waiting">Textos e objetos das fotos são lidos enquanto o aparelho carrega. %1$s de %2$s.</string>
+    <string name="search_photo">Foto</string>
+    <string name="search_video">Vídeo</string>
+    <string name="search_type_photos">Fotos</string>
+    <string name="search_type_videos">Vídeos</string>
+    <string name="search_type_selfies">Selfies</string>
+    <string name="search_type_live">Live Photos</string>
+    <string name="search_type_panoramas">Panoramas</string>
+    <string name="search_type_portraits">Retratos</string>
+    <string name="search_type_screenshots">Capturas de Tela</string>
+    <string name="search_type_screen_recordings">Gravações de Tela</string>
+    <string name="search_type_animated">Animados</string>
+    <string name="search_type_favorites">Favoritos</string>
+    <plurals name="search_items">
+        <item quantity="one">%1$s item</item>
+        <item quantity="many">%1$s itens</item>
+        <item quantity="other">%1$s itens</item>
+    </plurals>
+    <string name="search_select">Selecionar</string>
+    <string name="search_more">Mais opções</string>
+    <string name="search_back">Voltar</string>
+    <string name="search_collections">Coleções</string>
+    <string name="search_top_results">Principais Resultados</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$s Resultado</item>
+        <item quantity="many">%1$s Resultados</item>
+        <item quantity="other">%1$s Resultados</item>
+    </plurals>
+    <string name="search_text_found">Texto Encontrado em Fotos</string>
+    <string name="search_quoted">“%1$s”</string>
+    <string name="search_show_all">Mostrar Tudo (%1$s)</string>
+</resources>

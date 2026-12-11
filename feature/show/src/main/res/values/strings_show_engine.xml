@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_track_music_box">Music Box</string>
+    <string name="show_track_beach">Beach</string>
+    <string name="show_track_softly">Softly</string>
+    <string name="show_music_none">None</string>
+    <string name="show_music_from_device">From Device…</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_ui_close">Close</string>
+    <string name="show_ui_play">Play</string>
+    <string name="show_ui_pause">Pause</string>
+    <string name="show_ui_previous">Previous</string>
+    <string name="show_ui_next">Next</string>
+    <string name="show_ui_options">Options</string>
+    <string name="show_ui_done">Done</string>
+    <string name="show_ui_title">Slideshow</string>
+    <string name="show_ui_position">%1$s of %2$s</string>
+    <string name="show_ui_theme">Theme</string>
+    <string name="show_ui_theme_classic">Classic</string>
+    <string name="show_ui_theme_ken_burns">Ken Burns</string>
+    <string name="show_ui_theme_dissolve">Dissolve</string>
+    <string name="show_ui_theme_push">Push</string>
+    <string name="show_ui_theme_reflections">Reflections</string>
+    <string name="show_ui_theme_origami">Origami</string>
+    <string name="show_ui_theme_magazine">Magazine</string>
+    <string name="show_ui_music">Music</string>
+    <string name="show_ui_photo_time">Time per photo</string>
+    <string name="show_ui_seconds">%1$s s</string>
+    <string name="show_ui_photo_time_origami">In Origami and Magazine, mosaics with several photos stay up a little longer.</string>
+    <string name="show_ui_videos">Videos</string>
+    <string name="show_ui_videos_full">Whole</string>
+    <string name="show_ui_videos_limit">Limit to %1$s s</string>
+    <string name="show_ui_videos_clip">%1$s s clip</string>
+    <string name="show_ui_videos_length">Length</string>
+    <string name="show_ui_videos_footer">Whole: each video plays to the end before the show moves on.</string>
+    <string name="show_ui_video_sound">Video sound</string>
+    <string name="show_ui_loop">Repeat</string>
+    <string name="show_ui_shuffle">Shuffle</string>
+    <string name="show_ui_slideshow">Slideshow</string>
+</resources>

@@ -1,0 +1,88 @@
+<resources>
+    <string name="library_title">Fototeca</string>
+    <string name="library_years">Anos</string>
+    <string name="library_months">Meses</string>
+    <string name="library_all">Tudo</string>
+    <string name="library_select">Selecionar</string>
+    <string name="library_cancel">Cancelar</string>
+    <string name="library_filter">Filtrar e ordenar</string>
+    <string name="library_select_items">Selecionar itens</string>
+
+    <plurals name="library_items">
+        <item quantity="one">%1$s Item</item>
+        <item quantity="many">%1$s Itens</item>
+        <item quantity="other">%1$s Itens</item>
+    </plurals>
+    <plurals name="library_photos">
+        <item quantity="one">%1$s Foto</item>
+        <item quantity="many">%1$s Fotos</item>
+        <item quantity="other">%1$s Fotos</item>
+    </plurals>
+    <plurals name="library_videos">
+        <item quantity="one">%1$s Vídeo</item>
+        <item quantity="many">%1$s Vídeos</item>
+        <item quantity="other">%1$s Vídeos</item>
+    </plurals>
+    <plurals name="library_favorites">
+        <item quantity="one">%1$s Favorito</item>
+        <item quantity="many">%1$s Favoritos</item>
+        <item quantity="other">%1$s Favoritos</item>
+    </plurals>
+    <plurals name="library_screenshots">
+        <item quantity="one">%1$s Captura de Tela</item>
+        <item quantity="many">%1$s Capturas de Tela</item>
+        <item quantity="other">%1$s Capturas de Tela</item>
+    </plurals>
+    <plurals name="library_selected">
+        <item quantity="one">%1$s Selecionado</item>
+        <item quantity="many">%1$s Selecionados</item>
+        <item quantity="other">%1$s Selecionados</item>
+    </plurals>
+
+    <string name="library_sort_captured">Ordenar por Data de Captura</string>
+    <string name="library_sort_added">Ordenar por Adições Recentes</string>
+    <string name="library_filter_section">Filtrar</string>
+    <string name="library_filter_all">Todos os Itens</string>
+    <string name="library_filter_favorites">Favoritos</string>
+    <string name="library_filter_photos">Fotos</string>
+    <string name="library_filter_videos">Vídeos</string>
+    <string name="library_filter_edited">Editados</string>
+    <string name="library_filter_screenshots">Capturas de Tela</string>
+    <string name="library_filter_no_album">Em Nenhum Álbum</string>
+    <string name="library_show">Mostrar:</string>
+    <string name="library_view_section">Opções de visualização</string>
+    <string name="library_zoom_in">Ampliar</string>
+    <string name="library_zoom_out">Reduzir</string>
+    <string name="library_aspect_grid">Grade de Proporção</string>
+
+    <string name="library_share">Compartilhar</string>
+    <string name="library_favorite">Favoritar</string>
+    <string name="library_unfavorite">Desfavoritar</string>
+    <string name="library_hide">Ocultar</string>
+    <string name="library_slideshow">Apresentação</string>
+    <string name="library_delete">Apagar</string>
+    <string name="library_share_chooser">Compartilhar com</string>
+
+    <string name="library_denied_title">Permita o acesso às suas fotos</string>
+    <string name="library_denied_body">O Lume mostra as fotos e os vídeos guardados neste aparelho. Nada sai do aparelho.</string>
+    <string name="library_denied_button">Permitir Acesso</string>
+    <string name="library_denied_settings">Abrir Ajustes</string>
+    <string name="library_limited">Acesso limitado</string>
+    <string name="library_limited_manage">Gerenciar</string>
+    <string name="library_empty_title">Nenhuma foto ou vídeo</string>
+    <string name="library_empty_body">As fotos e os vídeos que você tirar ou baixar aparecerão aqui.</string>
+    <string name="library_empty_filter">Nenhum item corresponde ao filtro</string>
+
+    <string name="library_photo">Foto</string>
+    <string name="library_video">Vídeo</string>
+    <string name="library_search">Buscar</string>
+    <string name="library_ctx_favorite">Adicionar a Favoritos</string>
+    <string name="library_ctx_unfavorite">Remover dos Favoritos</string>
+    <string name="library_ctx_copy">Copiar</string>
+    <string name="library_ctx_duplicate">Duplicar</string>
+    <string name="library_ctx_unhide">Mostrar</string>
+    <string name="library_ctx_show_in_library">Mostrar em Todas as Fotos</string>
+    <string name="library_ctx_set_cover">Usar Como Foto Principal</string>
+    <string name="library_ctx_add_to_album">Adicionar ao Álbum</string>
+    <string name="library_ctx_remove_from_album">Remover do Álbum</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_ui_close">Fechar</string>
+    <string name="show_ui_play">Reproduzir</string>
+    <string name="show_ui_pause">Pausar</string>
+    <string name="show_ui_previous">Anterior</string>
+    <string name="show_ui_next">Próximo</string>
+    <string name="show_ui_options">Opções</string>
+    <string name="show_ui_done">OK</string>
+    <string name="show_ui_title">Apresentação</string>
+    <string name="show_ui_position">%1$s de %2$s</string>
+    <string name="show_ui_theme">Tema</string>
+    <string name="show_ui_theme_classic">Clássico</string>
+    <string name="show_ui_theme_ken_burns">Ken Burns</string>
+    <string name="show_ui_theme_dissolve">Dissolver</string>
+    <string name="show_ui_theme_push">Empurrar</string>
+    <string name="show_ui_theme_reflections">Reflexos</string>
+    <string name="show_ui_theme_origami">Origami</string>
+    <string name="show_ui_theme_magazine">Revista</string>
+    <string name="show_ui_music">Música</string>
+    <string name="show_ui_photo_time">Tempo por foto</string>
+    <string name="show_ui_seconds">%1$s s</string>
+    <string name="show_ui_photo_time_origami">No Origami e na Revista as fotos ficam um pouco mais em mosaicos com várias fotos.</string>
+    <string name="show_ui_videos">Vídeos</string>
+    <string name="show_ui_videos_full">Inteiros</string>
+    <string name="show_ui_videos_limit">Limitar a %1$s s</string>
+    <string name="show_ui_videos_clip">Trecho de %1$s s</string>
+    <string name="show_ui_videos_length">Duração</string>
+    <string name="show_ui_videos_footer">Inteiros: cada vídeo toca até o fim antes de seguir.</string>
+    <string name="show_ui_video_sound">Som dos vídeos</string>
+    <string name="show_ui_loop">Repetir</string>
+    <string name="show_ui_shuffle">Aleatório</string>
+    <string name="show_ui_slideshow">Apresentação</string>
+</resources>

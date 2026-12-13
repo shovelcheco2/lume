@@ -107,6 +107,7 @@ fun LumeMenuBox(
     modifier: Modifier = Modifier,
     quickActions: List<LumeMenuQuickAction> = emptyList(),
     header: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
+    growUp: Boolean = false,
     anchor: @Composable () -> Unit,
 ) {
     var anchorBounds by remember { mutableStateOf(Rect.Zero) }
@@ -126,7 +127,7 @@ fun LumeMenuBox(
     }
     if (showPopup) {
         FullScreenPopup(onDismissRequest) {
-            AnchoredMenuLayout(anchorBounds, { progress.value }) {
+            AnchoredMenuLayout(anchorBounds, { progress.value }, growUp) {
                 LumeMenuPanel(sections, onDismissRequest, quickActions = quickActions, header = header)
             }
         }
@@ -134,7 +135,7 @@ fun LumeMenuBox(
 }
 
 @Composable
-internal fun AnchoredMenuLayout(anchor: Rect, progress: () -> Float, panel: @Composable () -> Unit) {
+internal fun AnchoredMenuLayout(anchor: Rect, progress: () -> Float, growUp: Boolean = false, panel: @Composable () -> Unit) {
     var origin by remember { mutableStateOf(TransformOrigin.Center) }
     Layout(
         content = {
@@ -160,7 +161,10 @@ internal fun AnchoredMenuLayout(anchor: Rect, progress: () -> Float, panel: @Com
             val x = (if (alignEnd) anchor.right - placeable.width else anchor.left).roundToInt()
                 .coerceIn(margin, (constraints.maxWidth - placeable.width - margin).coerceAtLeast(margin))
             val fitsBelow = anchor.top + placeable.height <= constraints.maxHeight - margin
-            val y = (if (fitsBelow) anchor.top else anchor.bottom - placeable.height).roundToInt()
+            val fitsAbove = anchor.bottom - placeable.height >= margin
+            // A menu opened over a selection grows up from its capsule so the selected text stays visible.
+            val below = if (growUp) !fitsAbove && fitsBelow else fitsBelow
+            val y = (if (below) anchor.top else anchor.bottom - placeable.height).roundToInt()
                 .coerceIn(margin, (constraints.maxHeight - placeable.height - margin).coerceAtLeast(margin))
             origin = TransformOrigin(
                 ((anchor.center.x - x) / placeable.width).coerceIn(0f, 1f),

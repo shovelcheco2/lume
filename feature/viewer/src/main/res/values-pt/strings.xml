@@ -51,4 +51,13 @@
     <string name="viewer_wallpaper_done">Papel de parede definido</string>
     <string name="viewer_wallpaper_failed">Não foi possível definir o papel de parede</string>
     <string name="viewer_filmstrip_item">Item %1$d de %2$d</string>
+
+    <string name="viewer_live_text">Texto ao Vivo</string>
+    <string name="viewer_live_text_copy_all">Copiar Tudo</string>
+    <string name="viewer_live_text_select_all">Selecionar Tudo</string>
+    <string name="viewer_live_text_search">Pesquisar</string>
+    <string name="viewer_live_text_translate">Traduzir</string>
+    <string name="viewer_live_text_share">Compartilhar…</string>
+    <string name="viewer_live_text_handle_start">Início da seleção</string>
+    <string name="viewer_live_text_handle_end">Fim da seleção</string>
 </resources>

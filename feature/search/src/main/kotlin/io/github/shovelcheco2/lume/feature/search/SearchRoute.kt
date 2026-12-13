@@ -27,6 +27,7 @@ fun SearchRoute(
     val textPhotos = viewModel.textPhotos.collectAsLazyPagingItems()
     var viewer by rememberSaveable(stateSaver = ViewerRequest.Saver) { mutableStateOf<ViewerRequest?>(null) }
     var viewerOnText by rememberSaveable { mutableStateOf(false) }
+    var viewerHighlight by rememberSaveable { mutableStateOf<String?>(null) }
 
     Box(Modifier.fillMaxSize()) {
         SearchScreen(
@@ -39,6 +40,7 @@ fun SearchRoute(
             onPlayMemory = onPlayMemory,
             onOpen = { list, item, index ->
                 viewerOnText = list == ResultList.TEXT
+                viewerHighlight = highlightQueryFor(list, viewModel.plainTerms(ui.text))
                 viewer = ViewerRequest(item.id, index)
             },
         )
@@ -49,6 +51,7 @@ fun SearchRoute(
                 sourceBounds = { null },
                 onCurrentChanged = { _, _ -> },
                 onClosed = { viewer = null },
+                highlightQuery = viewerHighlight,
                 onOpenPlace = { lat, lon, city ->
                     viewer = null
                     onNavigate(CollectionsRoutes.place(lat, lon, city))
@@ -61,3 +64,10 @@ fun SearchRoute(
         }
     }
 }
+
+/**
+ * Text to highlight in photos opened from search results: only the "Fotos" results list, as on iOS, where the
+ * collection of photos with text opens them plain.
+ */
+internal fun highlightQueryFor(list: ResultList, terms: List<String>): String? =
+    if (list == ResultList.PHOTOS) terms.joinToString(" ").ifBlank { null } else null

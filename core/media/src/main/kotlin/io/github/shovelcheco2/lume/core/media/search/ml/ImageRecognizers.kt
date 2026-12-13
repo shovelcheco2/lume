@@ -15,7 +15,12 @@ import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import dagger.hilt.android.qualifiers.ApplicationContext
+import io.github.shovelcheco2.lume.core.media.livetext.LiveText
+import io.github.shovelcheco2.lume.core.media.livetext.LiveTextBuilder
 import io.github.shovelcheco2.lume.core.media.search.LabelVocabulary
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
@@ -24,12 +29,20 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.math.max
 
-data class Recognized(val text: String, val labels: List<String>)
+/** [liveText] is the geometry of the same OCR pass as [text]; null when the recognizer does not produce it. */
+data class Recognized(val text: String, val labels: List<String>, val liveText: LiveText? = null)
 
 interface ImageRecognizers {
     suspend fun prepare(): Boolean
 
     suspend fun recognize(uri: Uri): Recognized?
+
+    /**
+     * Text geometry only, decoded up to [maxEdge] pixels, for the viewer. Never waits for or downloads the model:
+     * null when it (or Google Play services) is not there or the image cannot be read; an empty [LiveText] means
+     * the image has no text.
+     */
+    suspend fun readText(uri: Uri, maxEdge: Int): LiveText? = null
 
     fun close() {}
 }
@@ -39,6 +52,7 @@ class MlKitRecognizers @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : ImageRecognizers {
     private val text by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    @Volatile private var textKnownReady = false
     private val labeler by lazy {
         ImageLabeling.getClient(ImageLabelerOptions.Builder().setConfidenceThreshold(LabelVocabulary.MIN_CONFIDENCE).build())
     }
@@ -61,26 +75,53 @@ class MlKitRecognizers @Inject constructor(
     }
 
     override suspend fun recognize(uri: Uri): Recognized? {
-        val bitmap = runCatching { decode(uri) }.getOrNull() ?: return null
+        val bitmap = runCatching { decode(uri, MAX_EDGE) }.getOrNull() ?: return null
         try {
             val image = InputImage.fromBitmap(bitmap, 0)
-            val read = text.process(image).awaitTask().text
+            val read = text.process(image).awaitTask()
             val labels = labeler.process(image).awaitTask().map { it.text }
-            return Recognized(read, labels)
+            return Recognized(read.text, labels, LiveTextBuilder.from(read, bitmap.width, bitmap.height))
         } finally {
             bitmap.recycle()
         }
     }
 
-    /** Software bitmap no larger than [MAX_EDGE], upright. Small text in screenshots stays legible at this size. */
-    private fun decode(uri: Uri): Bitmap {
+    override suspend fun readText(uri: Uri, maxEdge: Int): LiveText? {
+        if (!textReady()) return null
+        val bitmap = withContext(Dispatchers.IO) { runCatching { decode(uri, maxEdge) }.getOrNull() } ?: return null
+        try {
+            return LiveTextBuilder.from(text.process(InputImage.fromBitmap(bitmap, 0)).awaitTask(), bitmap.width, bitmap.height)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return null
+        } finally {
+            bitmap.recycle()
+        }
+    }
+
+    private suspend fun textReady(): Boolean {
+        if (textKnownReady) return true
+        if (GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context) != ConnectionResult.SUCCESS) return false
+        val modules = ModuleInstall.getClient(context)
+        val ready = runCatching { modules.areModulesAvailable(text).awaitTask().areModulesAvailable() }.getOrDefault(false)
+        if (!ready) {
+            // Ask for the model in the background so a later open finds it.
+            runCatching { modules.installModules(ModuleInstallRequest.newBuilder().addApi(text).build()) }
+        }
+        textKnownReady = ready
+        return ready
+    }
+
+    /** Software bitmap no larger than [maxEdge], upright. Small text in screenshots stays legible at 2048. */
+    private fun decode(uri: Uri, maxEdge: Int): Bitmap {
         val source = ImageDecoder.createSource(context.contentResolver, uri)
         return ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             decoder.isMutableRequired = false
             val edge = max(info.size.width, info.size.height)
-            if (edge > MAX_EDGE) {
-                val scale = MAX_EDGE.toFloat() / edge
+            if (edge > maxEdge) {
+                val scale = maxEdge.toFloat() / edge
                 decoder.setTargetSize(
                     (info.size.width * scale).toInt().coerceAtLeast(1),
                     (info.size.height * scale).toInt().coerceAtLeast(1),

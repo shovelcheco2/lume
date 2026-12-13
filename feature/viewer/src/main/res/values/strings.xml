@@ -51,4 +51,13 @@
     <string name="viewer_wallpaper_done">Wallpaper set</string>
     <string name="viewer_wallpaper_failed">Couldn’t set the wallpaper</string>
     <string name="viewer_filmstrip_item">Item %1$d of %2$d</string>
+
+    <string name="viewer_live_text">Live Text</string>
+    <string name="viewer_live_text_copy_all">Copy All</string>
+    <string name="viewer_live_text_select_all">Select All</string>
+    <string name="viewer_live_text_search">Search</string>
+    <string name="viewer_live_text_translate">Translate</string>
+    <string name="viewer_live_text_share">Share…</string>
+    <string name="viewer_live_text_handle_start">Start of selection</string>
+    <string name="viewer_live_text_handle_end">End of selection</string>
 </resources>

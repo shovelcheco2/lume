@@ -780,6 +780,39 @@ object LumeIcons {
         }
     }
 
+    val SelectAll: ImageVector by lazy {
+        icon("SelectAll") {
+            stroke { moveTo(8f, 3.5f); horizontalLineTo(6f); arcTo(2.5f, 2.5f, 0f, false, false, 3.5f, 6f); verticalLineTo(8f) }
+            stroke { moveTo(16f, 3.5f); horizontalLineTo(18f); arcTo(2.5f, 2.5f, 0f, false, true, 20.5f, 6f); verticalLineTo(8f) }
+            stroke { moveTo(20.5f, 16f); verticalLineTo(18f); arcTo(2.5f, 2.5f, 0f, false, true, 18f, 20.5f); horizontalLineTo(16f) }
+            stroke { moveTo(8f, 20.5f); horizontalLineTo(6f); arcTo(2.5f, 2.5f, 0f, false, true, 3.5f, 18f); verticalLineTo(16f) }
+            stroke(1.8f) { moveTo(8.8f, 16f); lineTo(12f, 7.5f); lineTo(15.2f, 16f) }
+            stroke(1.8f) { line(9.9f, 13.2f, 14.1f, 13.2f) }
+        }
+    }
+
+    val Translate: ImageVector by lazy {
+        icon("Translate") {
+            stroke { roundRect(3f, 4f, 14.5f, 15f, 2.6f) }
+            stroke { moveTo(8.2f, 15f); lineTo(8.2f, 17.5f); lineTo(5.6f, 15f) }
+            stroke(1.6f) { line(5.4f, 8f, 11.8f, 8f) }
+            stroke(1.6f) { line(8.6f, 6.4f, 8.6f, 8f) }
+            stroke(1.6f) { moveTo(6.4f, 8f); quadTo(7.6f, 11f, 11f, 12f) }
+            stroke(1.6f) { moveTo(10.8f, 8f); quadTo(10f, 10.8f, 6.6f, 12.2f) }
+            stroke { roundRect(11.5f, 10f, 21f, 20f, 2.6f) }
+            stroke(1.6f) { moveTo(13.8f, 18f); lineTo(16.25f, 12.2f); lineTo(18.7f, 18f) }
+            stroke(1.6f) { line(14.7f, 16f, 17.8f, 16f) }
+        }
+    }
+
+    val WebSearch: ImageVector by lazy {
+        icon("WebSearch") {
+            stroke { circle(12f, 12f, 9f) }
+            stroke(1.6f) { circle(11.2f, 11.2f, 3.6f) }
+            stroke(1.8f) { line(13.9f, 13.9f, 16.8f, 16.8f) }
+        }
+    }
+
     val Grabber: ImageVector by lazy {
         icon("Grabber") {
             stroke(1.5f) { line(4f, 8f, 20f, 8f) }
@@ -810,5 +843,6 @@ object LumeIcons {
             "PictureInPicture" to PictureInPicture, "OpenExternal" to OpenExternal,
             "AddToAlbum" to AddToAlbum, "Selfie" to Selfie, "Panorama" to Panorama, "ScreenRecording" to ScreenRecording,
             "Animated" to Animated, "Import" to Import, "Grabber" to Grabber,
+            "TextScan" to TextScan, "SelectAll" to SelectAll, "Translate" to Translate, "WebSearch" to WebSearch,
         )
 }

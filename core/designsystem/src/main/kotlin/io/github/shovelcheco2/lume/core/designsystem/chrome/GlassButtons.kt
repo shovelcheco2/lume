@@ -124,6 +124,7 @@ fun GlassCircleButton(
     overMedia: Boolean = false,
     enabled: Boolean = true,
     backdrop: Backdrop = LocalLumeBackdrop.current,
+    surfaceTint: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
     PressableGlass(
@@ -133,6 +134,7 @@ fun GlassCircleButton(
         enabled = enabled,
         backdrop = backdrop,
         modifier = modifier.size(size),
+        surfaceTint = if (surfaceTint.isSpecified) surfaceTint else glassSurfaceTint(overMedia),
     ) { content() }
 }
 
@@ -148,8 +150,9 @@ fun GlassCircleButton(
     overMedia: Boolean = false,
     enabled: Boolean = true,
     backdrop: Backdrop = LocalLumeBackdrop.current,
+    surfaceTint: Color = Color.Unspecified,
 ) {
-    GlassCircleButton(onClick, contentDescription, modifier, size, overMedia, enabled, backdrop) {
+    GlassCircleButton(onClick, contentDescription, modifier, size, overMedia, enabled, backdrop, surfaceTint) {
         GlassIcon(icon, size = iconSize, tint = iconTint)
     }
 }

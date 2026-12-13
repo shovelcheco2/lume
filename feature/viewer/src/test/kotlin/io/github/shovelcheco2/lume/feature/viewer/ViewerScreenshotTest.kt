@@ -26,7 +26,13 @@ import androidx.paging.PagingData
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.shovelcheco2.lume.core.designsystem.LumeTheme
+import io.github.shovelcheco2.lume.core.designsystem.components.LumeMenuItem
 import io.github.shovelcheco2.lume.core.designsystem.components.LumeMenuPanel
+import io.github.shovelcheco2.lume.core.designsystem.components.LumeMenuQuickAction
+import io.github.shovelcheco2.lume.core.designsystem.components.LumeMenuSection
+import io.github.shovelcheco2.lume.core.designsystem.icons.LumeIcons
+import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Rect
 import io.github.shovelcheco2.lume.core.designsystem.glass.GlassBackdropHost
 import io.github.shovelcheco2.lume.core.media.model.MediaItem
 import io.github.shovelcheco2.lume.core.media.model.MediaType
@@ -116,6 +122,55 @@ class ViewerScreenshotTest {
     @Test fun menuPhotoLight() = snap("menu_photo", dark = false) { MenuOverViewer(4, isVideo = false) }
     @Test fun menuVideo() = snap("menu_video", dark = true) { MenuOverViewer(6, isVideo = true) }
     @Test fun menuVideoSpeed() = snap("menu_video_speed", dark = true) { MenuOverViewer(6, isVideo = true, speedOpen = true) }
+
+    /** Live Text selection drawn in place: fill, handles and the floating menu (popups are not captured). */
+    @Test fun liveTextSelection() = snap("live_text_selection", dark = true) { LiveTextOverViewer(mode = false) }
+    @Test fun liveTextMode() = snap("live_text_mode", dark = true) { LiveTextOverViewer(mode = true) }
+
+    @Test fun liveTextMenuPanel() = snap("live_text_menu", dark = true) {
+        val noop = {}
+        val sections = listOf(
+            LumeMenuSection(
+                listOf(
+                    LumeMenuItem(stringResource(R.string.viewer_live_text_search), LumeIcons.Search, onClick = noop),
+                    LumeMenuItem(stringResource(R.string.viewer_live_text_translate), LumeIcons.Translate, onClick = noop),
+                ),
+            ),
+            LumeMenuSection(listOf(LumeMenuItem(stringResource(R.string.viewer_live_text_share), LumeIcons.Share, onClick = noop))),
+        )
+        val quick = listOf(
+            LumeMenuQuickAction(LumeIcons.Copy, stringResource(R.string.viewer_copy), showLabel = true, onClick = noop),
+            LumeMenuQuickAction(LumeIcons.SelectAll, stringResource(R.string.viewer_live_text_select_all), showLabel = true, onClick = noop),
+        )
+        Box(Modifier.fillMaxSize()) {
+            Viewer(4)
+            LumeMenuPanel(sections = sections, onDismissRequest = {}, quickActions = quick, modifier = Modifier.align(Alignment.Center))
+        }
+    }
+
+    @Composable
+    private fun LiveTextOverViewer(mode: Boolean) {
+        val text = remember { textOf("pokes da casa salmao fresco bowl") }
+        val state = remember {
+            LiveTextState().also {
+                it.text = text
+                it.bounds = { Rect(0f, 300f, 1080f, 1500f) }
+                it.mode = mode
+                if (!mode) {
+                    it.startSelectionAt(Offset(1080f * 0.3f, 300f + 1200f * 0.45f), 0f)
+                    it.selectAll()
+                }
+            }
+        }
+        Box(Modifier.fillMaxSize()) {
+            Viewer(4)
+            LiveTextOverlay(state)
+            GlassBackdropHost(content = { m -> Box(m.fillMaxSize()) }, chrome = {
+                LiveTextControls(state, chromeShown = true, chromeHeight = 330)
+                LiveTextSelectionMenu(state)
+            })
+        }
+    }
 
     @Composable
     private fun MenuOverViewer(index: Int, isVideo: Boolean, speedOpen: Boolean = false) {

@@ -45,7 +45,11 @@ import io.github.shovelcheco2.lume.core.player.defaultClipKind
 import io.github.shovelcheco2.lume.core.player.playbackStateOf
 import io.github.shovelcheco2.lume.core.player.rememberLumePlayer
 import io.github.shovelcheco2.lume.core.player.setLumeMedia
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntSize
 import me.saket.telephoto.zoomable.DoubleClickToZoomListener
 import me.saket.telephoto.zoomable.ZoomSpec
@@ -82,6 +86,12 @@ internal class ViewerSession {
     var videoPlayer by mutableStateOf<ExoPlayer?>(null)
     var zoomed: () -> Boolean = { false }
     var livePlaying by mutableStateOf(false)
+
+    /** Live Text of the photo on screen, null on videos and while nothing is current. */
+    var live by mutableStateOf<LiveTextState?>(null)
+
+    /** Plain words of the search that opened the viewer; matches get highlighted in each photo. */
+    var highlightQuery by mutableStateOf<String?>(null)
 }
 
 /**
@@ -147,6 +157,10 @@ private fun PhotoPage(
     val clip = remember(item.id, playback.enabled) { item.defaultClipKind()?.takeIf { playback.enabled } }
     var livePlaying by remember(item.id) { mutableStateOf(false) }
     val zoomState = rememberZoomableImageState(rememberZoomableState(ZoomSpec(maxZoomFactor = 6f)))
+    val live = remember(item.id, item.dateModified) { LiveTextState() }
+    live.bounds = { zoomState.zoomableState.transformedContentBounds }
+    val slop = with(LocalDensity.current) { LiveTextHitSlop.toPx() }
+    LiveTextLoader(item, current, live, session, callbacks)
 
     if (current) {
         DisposableEffect(zoomState) {
@@ -203,10 +217,12 @@ private fun PhotoPage(
                 state = zoomState,
                 imageLoader = loader,
                 contentScale = ContentScale.Fit,
-                onClick = { onTap() },
+                onClick = { point -> if (!live.tapSelection(point, slop)) onTap() },
                 onDoubleClick = doubleTapZoom,
-                onLongClick = {
-                    if (clip != null && pool != null) {
+                onLongClick = { point ->
+                    if (live.startSelectionAt(point, slop)) {
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    } else if (clip != null && pool != null) {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         livePlaying = true
                     }
@@ -228,6 +244,37 @@ private fun PhotoPage(
             if (state.ended) LaunchedEffect(Unit) { livePlaying = false }
             PlayerSurface(player, Modifier.fillMaxSize(), ContentScale.Fit)
         }
+        if (current) LiveTextOverlay(live)
+    }
+}
+
+private val LiveTextHitSlop = 10.dp
+private const val LiveTextLoadDelayMs = 350L
+
+/**
+ * Reads the photo's text a moment after it becomes the current page, so flicking through photos does not run the
+ * recognizer on each one, and publishes the state for the chrome's button and menu.
+ */
+@Composable
+private fun LiveTextLoader(item: MediaItem, current: Boolean, live: LiveTextState, session: ViewerSession, callbacks: ViewerCallbacks) {
+    if (!current) {
+        LaunchedEffect(live) { live.reset() }
+        return
+    }
+    DisposableEffect(live) {
+        session.live = live
+        onDispose {
+            if (session.live === live) session.live = null
+        }
+    }
+    LaunchedEffect(live) {
+        delay(LiveTextLoadDelayMs)
+        live.text = callbacks.liveText(item)
+    }
+    val text = live.text
+    val query = session.highlightQuery
+    LaunchedEffect(text, query) {
+        live.highlights = if (text == null) emptyList() else withContext(Dispatchers.Default) { findHighlights(text, query) }
     }
 }
 

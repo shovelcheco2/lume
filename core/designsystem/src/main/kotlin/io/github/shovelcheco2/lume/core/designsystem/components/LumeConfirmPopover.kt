@@ -92,7 +92,7 @@ fun LumeConfirmPopover(
                 ) { panel() }
             }
         } else {
-            AnchoredMenuLayout(anchor, { progress.value }, panel)
+            AnchoredMenuLayout(anchor, { progress.value }, panel = panel)
         }
     }
 }

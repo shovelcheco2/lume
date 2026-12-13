@@ -11,6 +11,8 @@ import io.github.shovelcheco2.lume.core.media.actions.MediaActions
 import io.github.shovelcheco2.lume.core.media.collections.CollectionsRepository
 import io.github.shovelcheco2.lume.core.media.edit.EditRepository
 import io.github.shovelcheco2.lume.core.media.edit.MotionPlayback
+import io.github.shovelcheco2.lume.core.media.livetext.LiveText
+import io.github.shovelcheco2.lume.core.media.livetext.LiveTextRepository
 import io.github.shovelcheco2.lume.core.media.model.MediaItem
 import io.github.shovelcheco2.lume.core.media.people.PeopleRepository
 import io.github.shovelcheco2.lume.core.media.people.PhotoFace
@@ -60,6 +62,8 @@ interface ViewerCallbacks {
     fun facesIn(mediaId: Long): Flow<List<PhotoFace>> = emptyFlow()
 
     fun motionPlayback(item: MediaItem): Flow<MotionPlayback> = flowOf(MotionPlayback.Original)
+
+    suspend fun liveText(item: MediaItem): LiveText? = null
 }
 
 @HiltViewModel
@@ -73,7 +77,10 @@ class ViewerViewModel @Inject constructor(
     private val people: PeopleRepository,
     private val edits: EditRepository,
     private val collections: CollectionsRepository,
+    private val liveTexts: LiveTextRepository,
 ) : ViewModel(), ViewerCallbacks {
+    override suspend fun liveText(item: MediaItem): LiveText? = liveTexts.liveText(item)
+
     override fun motionPlayback(item: MediaItem): Flow<MotionPlayback> {
         if (item.motionPhoto == null && item.livePhotoVideo == null) return flowOf(MotionPlayback.Original)
         // Saving rewrites the clip inside a Motion Photo file; the vault and iPhone MOVs keep theirs and play the recipe.

@@ -5,8 +5,8 @@ package io.github.shovelcheco2.lume.core.media.search
  * find the same photos. Labels missing here are indexed in English only.
  */
 object LabelVocabulary {
-    /** Bump when the map changes, so already-read images get their terms again. */
-    const val VERSION = 1
+    /** Bump when the map or what the recognizers store changes, so already-read images are read again. */
+    const val VERSION = 2
 
     const val MIN_CONFIDENCE = 0.7f
 

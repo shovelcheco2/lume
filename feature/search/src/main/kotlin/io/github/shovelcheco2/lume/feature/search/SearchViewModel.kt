@@ -126,6 +126,9 @@ class SearchViewModel @Inject constructor(
         search.refreshIndex()
     }
 
+    /** The words of [text] that are not filters (dates, types), folded as the index folds them. */
+    fun plainTerms(text: String): List<String> = search.parse(text).terms
+
     override fun setText(text: String) {
         savedState[KEY_TEXT] = text
     }

@@ -17,6 +17,7 @@ import android.content.pm.PackageManager
 import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -26,6 +27,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Spacer
@@ -58,6 +60,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -105,6 +108,7 @@ fun MediaViewerRoute(
     onOpenPlace: (latitude: Double, longitude: Double, city: String?) -> Unit = { _, _, _ -> },
     onOpenPerson: (personId: Long) -> Unit = {},
     standalone: Boolean = false,
+    highlightQuery: String? = null,
     viewModel: ViewerViewModel = hiltViewModel(),
 ) {
     var pending by remember { mutableStateOf<ViewerConfirm?>(null) }
@@ -132,6 +136,7 @@ fun MediaViewerRoute(
         onOpenPlace = onOpenPlace,
         onOpenPerson = onOpenPerson,
         standalone = standalone,
+        highlightQuery = highlightQuery,
     )
 }
 
@@ -151,6 +156,7 @@ internal fun MediaViewer(
     onOpenPlace: (latitude: Double, longitude: Double, city: String?) -> Unit = { _, _, _ -> },
     onOpenPerson: (personId: Long) -> Unit = {},
     standalone: Boolean = false,
+    highlightQuery: String? = null,
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current
@@ -158,6 +164,8 @@ internal fun MediaViewer(
     val scope = rememberCoroutineScope()
     val transition = remember { ViewerTransition(scope) }
     val session = remember { ViewerSession() }
+    SideEffect { session.highlightQuery = highlightQuery }
+    val live = session.live
     val formats = rememberViewerFormats()
     val colors = LumeTheme.colors
     val pager = rememberPagerState(initialPage = request.index.coerceAtLeast(0)) { items.itemCount }
@@ -252,7 +260,13 @@ internal fun MediaViewer(
         }
     }
 
+    // After the viewer's own back handling is registered, so a selection or Live Text mode folds away before the viewer closes.
+    BackHandler(enabled = live?.busy == true && !infoOpen && !menuOpen) {
+        if (live?.caretA != null) live.clearSelection() else live?.mode = false
+    }
+
     val current = items.peekOrNull(pager.currentPage)
+    var chromeBottom by remember { mutableIntStateOf(0) }
     val chromeShown = chromeVisible && !inPip && transition.phase == ViewerPhase.Open
     val lightBackground = !colors.isDark && chromeVisible && !inPip
     val background by animateColorAsState(if (lightBackground) colors.background else Color.Black, LumeMotion.smooth(), label = "viewerBackground")
@@ -275,7 +289,7 @@ internal fun MediaViewer(
                     }
                     .drawBehind { drawRect(background, alpha = transition.backdrop) }
                     .verticalDismiss(
-                        enabled = { transition.isOpen && !inPip && !session.zoomed() && !session.livePlaying && !pager.isScrollInProgress },
+                        enabled = { transition.isOpen && !inPip && !session.zoomed() && !session.livePlaying && !pager.isScrollInProgress && session.live?.caretA == null },
                         touchSlop = slop,
                         onStart = { down ->
                             draggingDown = down
@@ -290,7 +304,7 @@ internal fun MediaViewer(
                         },
                     ),
             ) {
-                ViewerPager(items, pager, transition, callbacks, session, inPip) {
+                ViewerPager(items, pager, transition, callbacks, session, inPip, scrollLocked = live?.busy == true) {
                     if (transition.isOpen) chromeVisible = !chromeVisible
                 }
             }
@@ -319,8 +333,13 @@ internal fun MediaViewer(
                         context = context,
                         activity = activity,
                         standalone = standalone,
+                        onBottomHeight = { chromeBottom = it },
                     )
                 }
+            }
+            if (live != null && transition.phase == ViewerPhase.Open && !inPip) {
+                LiveTextControls(live, chromeShown, chromeBottom)
+                LiveTextSelectionMenu(live)
             }
             if (current != null) {
                 InfoSheetHost(infoOpen, current, callbacks, formats, onOpenPlace, onOpenPerson) { infoOpen = false }
@@ -338,6 +357,7 @@ private fun ViewerPager(
     callbacks: ViewerCallbacks,
     session: ViewerSession,
     inPip: Boolean,
+    scrollLocked: Boolean,
     onTap: () -> Unit,
 ) {
     val position = stringResource(R.string.viewer_filmstrip_item, pager.currentPage + 1, items.itemCount)
@@ -346,7 +366,7 @@ private fun ViewerPager(
         key = items.itemKey { it.id },
         pageSpacing = 12.dp,
         beyondViewportPageCount = 1,
-        userScrollEnabled = transition.isOpen && !inPip,
+        userScrollEnabled = transition.isOpen && !inPip && !scrollLocked,
         modifier = Modifier.fillMaxSize().semantics { stateDescription = position },
     ) { page ->
         val item = items[page]
@@ -383,6 +403,7 @@ private fun ViewerChromeLayer(
     context: Context,
     activity: Activity?,
     standalone: Boolean,
+    onBottomHeight: (Int) -> Unit,
 ) {
     val shareTitle = stringResource(R.string.viewer_share_chooser)
     var wallpaperOpen by remember { mutableStateOf(false) }
@@ -394,7 +415,7 @@ private fun ViewerChromeLayer(
     val playback by remember(item.id, item.dateModified) { callbacks.motionPlayback(item) }
         .collectAsStateWithLifecycle(MotionPlayback.Original)
     val isLive = (item.motionPhoto != null || item.livePhotoVideo != null) && playback.enabled
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().align(Alignment.TopCenter)) {
             ViewerTopBar(
                 title = if (standalone) item.displayName else formats.title(item.dateTaken),
@@ -409,7 +430,7 @@ private fun ViewerChromeLayer(
                 LiveBadge(session.livePlaying, Modifier.padding(start = 16.dp, top = 6.dp))
             }
         }
-        Column(Modifier.fillMaxWidth().align(Alignment.BottomCenter)) {
+        Column(Modifier.fillMaxWidth().align(Alignment.BottomCenter).onSizeChanged { onBottomHeight(it.height) }) {
             val player = session.videoPlayer
             val preview = LocalViewerPlaybackPreview.current
             val barModifier = Modifier.padding(horizontal = 28.dp).padding(bottom = 18.dp)

@@ -19,6 +19,7 @@ import io.github.shovelcheco2.lume.core.database.model.CollectionSectionEntity
 import io.github.shovelcheco2.lume.core.database.model.EditRecipeEntity
 import io.github.shovelcheco2.lume.core.database.model.FaceEntity
 import io.github.shovelcheco2.lume.core.database.model.FaceScanEntity
+import io.github.shovelcheco2.lume.core.database.model.LiveTextEntity
 import io.github.shovelcheco2.lume.core.database.model.MediaEntity
 import io.github.shovelcheco2.lume.core.database.model.MediaHashEntity
 import io.github.shovelcheco2.lume.core.database.model.PersonEntity
@@ -60,8 +61,9 @@ import io.github.shovelcheco2.lume.core.database.model.VaultItemEntity
         MediaHashEntity::class,
         EditRecipeEntity::class,
         TripExclusionEntity::class,
+        LiveTextEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
 )
 abstract class LumeDatabase : RoomDatabase() {

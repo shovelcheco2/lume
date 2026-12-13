@@ -78,6 +78,9 @@ object GlassDefaults {
     val MediaSelectionFill = Color.White.copy(alpha = 0.22f)
 
     val MediaContent = Color.White
+
+    /** Dark smoky surface of the floating text menu, which is dark over a photo in light and dark themes alike. */
+    val FloatingMenuTint = Color(0xE62C2C2E)
 }
 
 @Composable

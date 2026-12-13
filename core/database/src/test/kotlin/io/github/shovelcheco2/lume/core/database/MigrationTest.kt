@@ -14,6 +14,7 @@ import io.github.shovelcheco2.lume.core.database.model.PersonEntity
 import io.github.shovelcheco2.lume.core.database.model.MemoryEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchFtsEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchMlEntity
+import io.github.shovelcheco2.lume.core.database.model.LiveTextEntity
 import io.github.shovelcheco2.lume.core.database.model.TripExclusionEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -455,6 +456,36 @@ class MigrationTest {
             assertEquals(listOf(7L), dao.excludedIds())
             dao.restoreRange(20240101, 20240101)
             assertTrue(dao.excludedIds().isEmpty())
+        } finally {
+            room.close()
+        }
+    }
+
+    @Test
+    fun migrate10To11AddsLiveText() = runTest {
+        val name = "migration-10-11.db"
+        helper.createDatabase(name, 10).use { db ->
+            db.execSQL("INSERT INTO search_ml (mediaId, stamp, version, ocr, labels) VALUES (7, 5, 1, 'recibo', '')")
+        }
+
+        helper.runMigrationsAndValidate(name, 11, true, LumeMigrations.MIGRATION_10_11).use { db ->
+            db.query("SELECT COUNT(*) FROM live_text").use { c ->
+                c.moveToFirst()
+                assertEquals(0, c.getInt(0))
+            }
+        }
+
+        val room = Room.databaseBuilder(ApplicationProvider.getApplicationContext<Context>(), LumeDatabase::class.java, name)
+            .addMigrations(*LumeMigrations.ALL)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val dao = room.searchDao()
+            dao.upsertLiveText(LiveTextEntity(7, 5, 1, byteArrayOf(1, 2, 3)))
+            dao.upsertLiveText(LiveTextEntity(7, 6, 1, byteArrayOf(4)))
+            val row = dao.liveText(7)!!
+            assertEquals(6L, row.stamp)
+            assertEquals(listOf<Byte>(4), row.data.toList())
         } finally {
             room.close()
         }

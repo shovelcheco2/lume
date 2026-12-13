@@ -11,6 +11,7 @@ import io.github.shovelcheco2.lume.core.database.model.PlaceRow
 import io.github.shovelcheco2.lume.core.database.model.SearchDocSource
 import io.github.shovelcheco2.lume.core.database.model.SearchFtsEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchMlCandidate
+import io.github.shovelcheco2.lume.core.database.model.LiveTextEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchMlEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchRecentEntity
 import kotlinx.coroutines.flow.Flow
@@ -69,7 +70,20 @@ interface SearchDao {
     suspend fun prune() {
         pruneDocs()
         pruneMl()
+        pruneLiveText()
     }
+
+    @Query("DELETE FROM live_text WHERE mediaId NOT IN (SELECT id FROM media)")
+    suspend fun pruneLiveText()
+
+    @Query("SELECT * FROM live_text WHERE mediaId = :mediaId")
+    suspend fun liveText(mediaId: Long): LiveTextEntity?
+
+    @Upsert
+    suspend fun upsertLiveText(rows: List<LiveTextEntity>)
+
+    @Upsert
+    suspend fun upsertLiveText(row: LiveTextEntity)
 
     @Query("DELETE FROM search_fts WHERE rowid NOT IN (SELECT id FROM media WHERE isTrashed = 0)")
     suspend fun pruneDocs()

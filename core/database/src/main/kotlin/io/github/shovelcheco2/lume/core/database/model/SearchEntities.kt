@@ -103,3 +103,15 @@ data class PlaceRow(
     val latest: Long,
     val coverId: Long,
 )
+
+/**
+ * Word and character geometry of the text in an image, as encoded by core:media's live text codec. [stamp] is the
+ * file's dateModified when it was read; [version] is the codec's format version.
+ */
+@Entity(tableName = "live_text")
+class LiveTextEntity(
+    @PrimaryKey val mediaId: Long,
+    val stamp: Long,
+    val version: Int,
+    @ColumnInfo(typeAffinity = ColumnInfo.BLOB) val data: ByteArray,
+)

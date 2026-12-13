@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.unit.Dp
 import androidx.paging.compose.LazyPagingItems
 import io.github.shovelcheco2.lume.core.media.model.MediaItem
 
@@ -19,8 +20,9 @@ fun MediaGrid(
     modifier: Modifier = Modifier,
     openAtTop: Boolean = false,
     aspectGrid: Boolean = false,
+    chromeTop: Dp? = null,
 ) {
-    LibraryGrid(items, positionKey, aspectGrid, selection, screen, callbacks, contentPadding, onOpen, modifier, openAtTop)
+    LibraryGrid(items, positionKey, aspectGrid, selection, screen, callbacks, contentPadding, onOpen, modifier, openAtTop, chromeTop)
 }
 
 fun LibraryScreenState.scrolledFromTop(): Float {

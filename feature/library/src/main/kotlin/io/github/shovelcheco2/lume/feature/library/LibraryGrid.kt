@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
@@ -72,6 +73,7 @@ internal fun LibraryGrid(
     onOpen: (MediaItem) -> Unit,
     modifier: Modifier = Modifier,
     openAtTop: Boolean = false,
+    chromeTop: Dp? = null,
 ) {
     val gridState = screen.gridState
     val columns = screen.columns
@@ -121,6 +123,7 @@ internal fun LibraryGrid(
     val density = LocalDensity.current
     val gapPx = with(density) { gap.toPx() }
     val badgeBand = with(density) { BadgeBand.toPx() }
+    val chromeTopPx = chromeTop?.let { with(density) { it.toPx() } }
     val settled = rememberScrollSettled(gridState)
     CompositionLocalProvider(LocalThumbnailsSettled provides settled) {
         LazyVerticalGrid(
@@ -134,7 +137,7 @@ internal fun LibraryGrid(
                 .testTag("library_grid")
                 .onGloballyPositioned { screen.gridWindowOffset = it.positionInWindow() }
                 .pinchToChangeColumns(screen, scope)
-                .then(if (selecting) Modifier.dragToSelect(gridState, items, selectionIds, callbacks, screen) else Modifier)
+                .then(if (selecting) Modifier.dragToSelect(gridState, items, selectionIds, callbacks, screen, chromeTopPx) else Modifier)
                 .graphicsLayer {
                     val s = screen.pinchScale
                     scaleX = s
@@ -164,7 +167,7 @@ internal fun LibraryGrid(
                         selected = selecting && item.id in selection.ids,
                         onClick = { onClick(item) },
                         onLongClick = if (selecting) null else ({ onLongClick(item) }),
-                        badgeAlpha = { top -> gridState.badgeAlpha(index, columns, gapPx, badgeBand, top) },
+                        badgeAlpha = { top -> gridState.badgeAlpha(index, columns, gapPx, badgeBand, top, chromeTopPx) },
                         modifier = Modifier.graphicsLayer { alpha = if (screen.viewerItemId == item.id) 0f else 1f },
                     ) {
                         if (aspectGrid) {
@@ -188,15 +191,24 @@ private val BadgeBand = 24.dp
 
 /**
  * Badges of a cell sliding under the title bar fade out instead of peeking between its glass buttons: 0 once the
- * badge strip along that edge is above the content padding, 1 once it is fully below. Rows are uniform, so the cell's
- * position follows from the first visible item without searching the visible list.
+ * badge strip along that edge is above the bar, 1 once it is fully below. The bar ends at [chromeTop], or at the content
+ * padding when the padding is the bar itself; under a hero image the padding is far taller than the bar left on screen.
+ * Rows are uniform, so the cell's position follows from the first visible item without searching the visible list.
  */
-private fun LazyGridState.badgeAlpha(index: Int, columns: Int, gapPx: Float, band: Float, top: Boolean): Float {
-    val first = layoutInfo.visibleItemsInfo.firstOrNull() ?: return 1f
+private fun LazyGridState.badgeAlpha(
+    index: Int,
+    columns: Int,
+    gapPx: Float,
+    band: Float,
+    top: Boolean,
+    chromeTop: Float?,
+): Float {
+    val info = layoutInfo
+    val first = info.visibleItemsInfo.firstOrNull() ?: return 1f
     val size = first.size.height
-    val cellTop = first.offset.y + (index / columns - first.index / columns) * (size + gapPx)
+    val cellTop = info.beforeContentPadding + first.offset.y + (index / columns - first.index / columns) * (size + gapPx)
     val stripBottom = if (top) cellTop + band else cellTop + size
-    return (stripBottom / band).coerceIn(0f, 1f)
+    return ((stripBottom - (chromeTop ?: info.beforeContentPadding.toFloat())) / band).coerceIn(0f, 1f)
 }
 
 internal suspend fun LazyGridState.centerOn(index: Int) {
@@ -316,7 +328,8 @@ private fun Modifier.dragToSelect(
     selection: State<Set<Long>>,
     callbacks: LibraryCallbacks,
     screen: LibraryScreenState,
-): Modifier = pointerInput(items, callbacks, screen) {
+    chromeTop: Float?,
+): Modifier = pointerInput(items, callbacks, screen, chromeTop) {
     val edge = 72.dp.toPx()
     val maxSpeed = 22.dp.toPx()
     coroutineScope {
@@ -354,7 +367,7 @@ private fun Modifier.dragToSelect(
             val autoScroll = launch {
                 while (isActive) {
                     val info = gridState.layoutInfo
-                    val top = info.beforeContentPadding + edge
+                    val top = (chromeTop ?: info.beforeContentPadding.toFloat()) + edge
                     val bottom = size.height - info.afterContentPadding - edge
                     val speed = when {
                         pointer.y < top -> -maxSpeed * ((top - pointer.y) / edge).coerceIn(0f, 1f)

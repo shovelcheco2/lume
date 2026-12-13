@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.shovelcheco2.lume"
         minSdk = 34
         targetSdk = 36
-        versionCode = providers.gradleProperty("LUME_VERSION_CODE").orNull?.toInt() ?: 36
-        versionName = providers.gradleProperty("LUME_VERSION_NAME").orNull ?: "1.0.0"
+        versionCode = providers.gradleProperty("LUME_VERSION_CODE").orNull?.toInt() ?: 37
+        versionName = providers.gradleProperty("LUME_VERSION_NAME").orNull ?: "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["lumeMediaPathPrefixes"] = ""
     }

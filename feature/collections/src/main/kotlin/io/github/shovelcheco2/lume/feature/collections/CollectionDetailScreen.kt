@@ -459,6 +459,7 @@ internal fun CollectionDetailScreen(
                                 onOpen = onOpen,
                                 openAtTop = style == DetailHeaderStyle.HERO,
                                 aspectGrid = options.aspectGrid,
+                                chromeTop = barHeight,
                             )
                         }
                     }

@@ -5,6 +5,8 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.Stable
@@ -15,16 +17,24 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.shovelcheco2.lume.core.media.model.MediaItem
+import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
 
 internal val ColumnLevels = intArrayOf(3, 5, 9, 13)
+
+private const val GridPrefs = "grid"
+
+const val LibraryLevelKey = "library_level"
+const val CollectionLevelKey = "collection_level"
 
 internal val LandscapeColumnLevels = intArrayOf(6, 9, 15, 21)
 
@@ -152,17 +162,29 @@ internal fun LazyGridState.centerIndex(): Int {
     return info.visibleItemsInfo.minByOrNull { abs(it.offset.y + it.size.height / 2 - middle) }?.index ?: -1
 }
 
+/**
+ * [levelKey] names the grid whose zoom level survives leaving the screen and closing the app (the library, or all
+ * collections together); null keeps it only for the life of the screen.
+ */
 @Composable
 fun rememberLibraryScreenState(
     initialView: LibraryView = LibraryView.ALL,
     initialLevel: Int = 0,
+    levelKey: String? = null,
 ): LibraryScreenState {
     val grid = rememberLazyGridState()
     val years = rememberLazyListState()
     val months = rememberLazyListState()
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val prefs = LocalContext.current.applicationContext.getSharedPreferences(GridPrefs, Context.MODE_PRIVATE)
     val state = rememberSaveable(saver = LibraryScreenState.saver(grid, years, months) { landscape }) {
-        LibraryScreenState(grid, years, months, initialView, initialLevel, landscape)
+        val level = levelKey?.let { prefs.getInt(it, initialLevel) }?.coerceIn(0, ColumnLevels.lastIndex) ?: initialLevel
+        LibraryScreenState(grid, years, months, initialView, level, landscape)
+    }
+    if (levelKey != null) {
+        LaunchedEffect(state, levelKey) {
+            snapshotFlow { state.columnsLevel }.drop(1).collect { prefs.edit().putInt(levelKey, it).apply() }
+        }
     }
     if (state.landscape != landscape) {
         if (state.view == LibraryView.ALL) state.pendingAnchor = grid.centerIndex()

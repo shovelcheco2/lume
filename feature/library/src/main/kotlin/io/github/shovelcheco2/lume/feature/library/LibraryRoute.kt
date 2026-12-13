@@ -67,7 +67,7 @@ class LibraryHandle internal constructor(
 @Composable
 fun rememberLibraryHandle(viewModel: LibraryViewModel = hiltViewModel()): LibraryHandle {
     val context = LocalContext.current
-    val screen = rememberLibraryScreenState()
+    val screen = rememberLibraryScreenState(levelKey = LibraryLevelKey)
     val items = viewModel.items.collectAsLazyPagingItems()
     val ui = viewModel.uiState.collectAsStateWithLifecycle()
     val selection = viewModel.selection.collectAsStateWithLifecycle()

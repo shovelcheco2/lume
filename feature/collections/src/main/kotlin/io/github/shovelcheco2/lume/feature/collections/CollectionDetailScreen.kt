@@ -105,6 +105,7 @@ import io.github.shovelcheco2.lume.feature.library.MediaGrid
 import io.github.shovelcheco2.lume.feature.library.SelectionState
 import io.github.shovelcheco2.lume.feature.library.cellBoundsOf
 import io.github.shovelcheco2.lume.feature.library.filterSections
+import io.github.shovelcheco2.lume.feature.library.CollectionLevelKey
 import io.github.shovelcheco2.lume.feature.library.rememberLibraryScreenState
 import io.github.shovelcheco2.lume.feature.library.reveal
 import io.github.shovelcheco2.lume.feature.library.scrolledFromTop
@@ -146,7 +147,7 @@ fun CollectionDetailRoute(
         .collectAsLazyPagingItems()
     var viewerOnSummary by rememberSaveable { mutableStateOf(false) }
     var tripRemoveAsk by remember { mutableStateOf<Set<Long>?>(null) }
-    val screen = rememberLibraryScreenState()
+    val screen = rememberLibraryScreenState(levelKey = CollectionLevelKey)
     val scope = rememberCoroutineScope()
     var viewer by rememberSaveable(stateSaver = ViewerRequest.Saver) { mutableStateOf<ViewerRequest?>(null) }
 

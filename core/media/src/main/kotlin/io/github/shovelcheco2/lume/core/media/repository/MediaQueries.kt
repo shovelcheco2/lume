@@ -21,6 +21,8 @@ internal object MediaQueries {
         is MediaFilter.Album -> "${MediaDao.VISIBLE} AND bucketId = ?" to arrayOf(filter.bucketId)
         is MediaFilter.DayRange ->
             "${MediaDao.VISIBLE} AND localDay BETWEEN ? AND ?" to arrayOf(filter.fromDay, filter.toDay)
+        is MediaFilter.Trip -> "${MediaDao.VISIBLE} AND ${MediaSql.NOT_TRIP_EXCLUDED} AND localDay BETWEEN ? AND ?" to
+            arrayOf(filter.fromDay, filter.toDay)
         is MediaFilter.UserAlbum -> "${MediaDao.VISIBLE} AND ${MediaSql.IN_ALBUM}" to arrayOf(filter.albumId)
         MediaFilter.Live -> "${MediaDao.VISIBLE} AND ${MediaSql.LIVE}" to emptyArray()
         MediaFilter.Screenshots -> "${MediaDao.VISIBLE} AND isScreenshot = 1" to emptyArray()

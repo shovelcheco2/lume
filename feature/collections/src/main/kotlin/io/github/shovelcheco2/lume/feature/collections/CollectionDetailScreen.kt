@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -115,6 +116,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.paging.PagingData
 import kotlinx.coroutines.flow.flowOf
 import io.github.shovelcheco2.lume.feature.viewer.LocalAddToAlbum
+import io.github.shovelcheco2.lume.feature.viewer.LocalViewerRemoval
+import io.github.shovelcheco2.lume.feature.viewer.ViewerRemoval
 import io.github.shovelcheco2.lume.feature.viewer.MediaViewerRoute
 import io.github.shovelcheco2.lume.feature.viewer.ViewerRequest
 import kotlinx.coroutines.launch
@@ -142,6 +145,7 @@ fun CollectionDetailRoute(
     val summaryItems = remember(summary) { flowOf(PagingData.from(summary?.orderedItems().orEmpty())) }
         .collectAsLazyPagingItems()
     var viewerOnSummary by rememberSaveable { mutableStateOf(false) }
+    var tripRemoveAsk by remember { mutableStateOf<Set<Long>?>(null) }
     val screen = rememberLibraryScreenState()
     val scope = rememberCoroutineScope()
     var viewer by rememberSaveable(stateSaver = ViewerRequest.Saver) { mutableStateOf<ViewerRequest?>(null) }
@@ -198,6 +202,8 @@ fun CollectionDetailRoute(
     val filter = viewModel.showFilter
     CollectionDetailScreen(
         header = header,
+        tripRemoveAsk = tripRemoveAsk,
+        onTripRemoveAsk = { tripRemoveAsk = it },
         mode = viewModel.mode,
         items = items,
         selection = selection,
@@ -277,32 +283,39 @@ fun CollectionDetailRoute(
         onDismissRequest = { exported = null },
         actions = listOf(LumeAlertAction(stringResource(R.string.detail_ok), primary = true) { exported = null }),
     )
+    val tripRemoval = if (header.fromDay != 0) {
+        ViewerRemoval(stringResource(R.string.trip_remove)) { item -> tripRemoveAsk = setOf(item.id) }
+    } else {
+        null
+    }
     viewer?.let { request ->
-        MediaViewerRoute(
-            items = if (viewerOnSummary) summaryItems else items,
-            request = request,
-            sourceBounds = { id -> if (viewerOnSummary) null else screen.cellBoundsOf(id) },
-            onCurrentChanged = { index, id ->
-                if (!viewerOnSummary) {
-                    screen.viewerItemId = id
-                    scope.launch { screen.reveal(index) }
-                }
-            },
-            onClosed = {
-                viewer = null
-                screen.viewerItemId = null
-            },
-            onOpenPlace = { lat, lon, city ->
-                viewer = null
-                screen.viewerItemId = null
-                onNavigate(CollectionsRoutes.place(lat, lon, city))
-            },
-            onOpenPerson = { id ->
-                viewer = null
-                screen.viewerItemId = null
-                onNavigate(CollectionsRoutes.person(id))
-            },
-        )
+        CompositionLocalProvider(LocalViewerRemoval provides tripRemoval) {
+            MediaViewerRoute(
+                items = if (viewerOnSummary) summaryItems else items,
+                request = request,
+                sourceBounds = { id -> if (viewerOnSummary) null else screen.cellBoundsOf(id) },
+                onCurrentChanged = { index, id ->
+                    if (!viewerOnSummary) {
+                        screen.viewerItemId = id
+                        scope.launch { screen.reveal(index) }
+                    }
+                },
+                onClosed = {
+                    viewer = null
+                    screen.viewerItemId = null
+                },
+                onOpenPlace = { lat, lon, city ->
+                    viewer = null
+                    screen.viewerItemId = null
+                    onNavigate(CollectionsRoutes.place(lat, lon, city))
+                },
+                onOpenPerson = { id ->
+                    viewer = null
+                    screen.viewerItemId = null
+                    onNavigate(CollectionsRoutes.person(id))
+                },
+            )
+        }
     }
 }
 
@@ -336,6 +349,8 @@ private fun detailSubtitle(header: DetailHeader): String? {
 @Composable
 internal fun CollectionDetailScreen(
     header: DetailHeader,
+    tripRemoveAsk: Set<Long>? = null,
+    onTripRemoveAsk: (Set<Long>?) -> Unit = {},
     mode: DetailMode,
     items: LazyPagingItems<MediaItem>,
     selection: SelectionState,
@@ -380,6 +395,8 @@ internal fun CollectionDetailScreen(
     val addToAlbum = LocalAddToAlbum.current
     val showInLibrary = LocalShowInLibrary.current
     val kinds = rememberSelectionKinds(selection.ids, items)
+    val isTrip = header.fromDay != 0
+    val tripAsk = tripRemoveAsk
     val removeUnnamed = stringResource(R.string.person_remove_unnamed)
     val notThis = header.title?.let { stringResource(R.string.person_not_this, it) } ?: stringResource(R.string.person_not_this_unnamed)
 
@@ -545,9 +562,28 @@ internal fun CollectionDetailScreen(
                         onAddToAlbum = addToAlbum,
                         export = exportMenu(selection.ids),
                         notThisPerson = if (header.personId != null) notThis else null,
+                        onRemoveFromTrip = if (isTrip) ({ onTripRemoveAsk(selection.ids) }) else null,
                     ),
-                    menu = collectionMenu ?: exportMenu(null)?.takeIf { !locked && !empty }?.let {
-                        DetailMenu(listOf(LumeMenuSection(listOf(it))))
+                    menu = collectionMenu ?: if (isTrip && !locked) {
+                        DetailMenu(
+                            listOf(
+                                LumeMenuSection(
+                                    listOfNotNull(
+                                        exportMenu(null)?.takeIf { !empty },
+                                        LumeMenuItem(
+                                            stringResource(R.string.trip_restore_removed),
+                                            LumeIcons.Eye,
+                                            enabled = header.tripRemoved > 0,
+                                            onClick = callbacks::restoreTrip,
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        )
+                    } else {
+                        exportMenu(null)?.takeIf { !locked && !empty }?.let {
+                            DetailMenu(listOf(LumeMenuSection(listOf(it))))
+                        }
                     },
                 )
                 when (style) {
@@ -616,8 +652,16 @@ internal fun CollectionDetailScreen(
                 }
             },
             onSetCover = if (isAlbum || isPerson) ({ item: MediaItem -> callbacks.setCover(item.id) }) else null,
-            onRemoveFromAlbum = if (isAlbum || isPerson) ({ item: MediaItem -> callbacks.removeFromAlbum(listOf(item.id)) }) else null,
-            removeLabel = if (isPerson) notThis else null,
+            onRemoveFromAlbum = when {
+                isAlbum || isPerson -> ({ item: MediaItem -> callbacks.removeFromAlbum(listOf(item.id)) })
+                isTrip -> ({ item: MediaItem -> onTripRemoveAsk(setOf(item.id)) })
+                else -> null
+            },
+            removeLabel = when {
+                isPerson -> notThis
+                isTrip -> stringResource(R.string.trip_remove)
+                else -> null
+            },
         )
         mode == DetailMode.HIDDEN -> ContextMenuExtras(onUnhide = { item -> callbacks.unhide(listOf(item.id)) })
         else -> null
@@ -639,6 +683,16 @@ internal fun CollectionDetailScreen(
             ask?.let(callbacks::removeFromAlbum)
             removeAsk = null
         },
+    )
+    LumeConfirmPopover(
+        visible = tripAsk != null,
+        message = stringResource(R.string.trip_remove_note),
+        actionLabel = pluralStringResource(R.plurals.trip_remove_confirm, tripAsk?.size ?: 1, LocalFormats.number(tripAsk?.size ?: 1)),
+        onConfirm = {
+            tripAsk?.let(callbacks::removeFromTrip)
+            onTripRemoveAsk(null)
+        },
+        onDismissRequest = { onTripRemoveAsk(null) },
     )
     AlbumAlertHost(alert, onDismiss = { alert = null }, callbacks = callbacks)
     LumeAlert(
@@ -944,6 +998,7 @@ private fun selectionMenu(
     onAddToAlbum: ((List<Long>) -> Unit)?,
     export: LumeMenuItem?,
     notThisPerson: String? = null,
+    onRemoveFromTrip: (() -> Unit)? = null,
 ): List<LumeMenuSection> {
     val any = ids.isNotEmpty()
     return buildList {
@@ -976,6 +1031,13 @@ private fun selectionMenu(
             if (export != null) add(LumeMenuSection(listOf(export)))
         } else {
             add(LumeMenuSection(listOf(LumeMenuItem(stringResource(R.string.detail_hide), LumeIcons.EyeSlash, enabled = any) { callbacks.hide(ids) })))
+        }
+        if (onRemoveFromTrip != null) {
+            add(
+                LumeMenuSection(
+                    listOf(LumeMenuItem(stringResource(R.string.trip_remove), LumeIcons.Trash, enabled = any, onClick = onRemoveFromTrip)),
+                ),
+            )
         }
         if (notThisPerson != null) {
             add(LumeMenuSection(listOf(LumeMenuItem(notThisPerson, LumeIcons.PersonFill, enabled = any) { callbacks.removeFromAlbum(ids) })))

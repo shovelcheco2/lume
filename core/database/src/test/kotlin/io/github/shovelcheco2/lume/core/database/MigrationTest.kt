@@ -14,6 +14,7 @@ import io.github.shovelcheco2.lume.core.database.model.PersonEntity
 import io.github.shovelcheco2.lume.core.database.model.MemoryEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchFtsEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchMlEntity
+import io.github.shovelcheco2.lume.core.database.model.TripExclusionEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -416,6 +417,44 @@ class MigrationTest {
             assertEquals(listOf(7L), dao.observeEditedIds().first())
             dao.delete(7)
             assertTrue(dao.observeEditedIds().first().isEmpty())
+        } finally {
+            room.close()
+        }
+    }
+
+    @Test
+    fun migrate9To10AddsTripExclusions() = runTest {
+        val name = "migration-9-10.db"
+        helper.createDatabase(name, 9).use { db ->
+            db.execSQL(
+                "INSERT INTO media (id, volume, uri, displayName, mimeType, mediaType, dateTaken, dateAdded, " +
+                    "dateModified, localDay, width, height, orientation, durationMs, sizeBytes, bucketId, bucketName, " +
+                    "relativePath, isFavorite, isTrashed, generation, isHidden) VALUES " +
+                    "(7, 'external_primary', 'content://media/external_primary/images/media/7', 'IMG_7.jpg', " +
+                    "'image/jpeg', 0, 1000, 1, 5, 20240101, 4000, 3000, 0, 0, 10, 5, 'Camera', 'DCIM/Camera/', " +
+                    "1, 0, 3, 0)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(name, 10, true, LumeMigrations.MIGRATION_9_10).use { db ->
+            db.query("SELECT COUNT(*) FROM trip_exclusion").use { c ->
+                c.moveToFirst()
+                assertEquals(0, c.getInt(0))
+            }
+        }
+
+        val room = Room.databaseBuilder(ApplicationProvider.getApplicationContext<Context>(), LumeDatabase::class.java, name)
+            .addMigrations(*LumeMigrations.ALL)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            assertTrue(room.mediaDao().get(7)!!.isFavorite)
+            val dao = room.tripDao()
+            dao.exclude(listOf(TripExclusionEntity(7)))
+            dao.exclude(listOf(TripExclusionEntity(7)))
+            assertEquals(listOf(7L), dao.excludedIds())
+            dao.restoreRange(20240101, 20240101)
+            assertTrue(dao.excludedIds().isEmpty())
         } finally {
             room.close()
         }

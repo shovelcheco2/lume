@@ -17,5 +17,7 @@ object MediaSql {
 
     const val IN_ALBUM = "id IN (SELECT mediaId FROM album_item WHERE albumId = ?)"
 
+    const val NOT_TRIP_EXCLUDED = "id NOT IN (SELECT mediaId FROM trip_exclusion)"
+
     const val IN_PERSON = "id IN (SELECT mediaId FROM face WHERE personId = ?)"
 }

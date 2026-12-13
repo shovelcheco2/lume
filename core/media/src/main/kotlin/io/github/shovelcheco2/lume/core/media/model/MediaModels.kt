@@ -70,6 +70,9 @@ sealed interface MediaFilter {
     data class Album(val bucketId: Long) : MediaFilter
     data class DayRange(val fromDay: Int, val toDay: Int) : MediaFilter
 
+    /** A trip's items: its days minus those the user removed from trips. */
+    data class Trip(val fromDay: Int, val toDay: Int) : MediaFilter
+
     data class UserAlbum(val albumId: Long) : MediaFilter
     data object Live : MediaFilter
     data object Screenshots : MediaFilter

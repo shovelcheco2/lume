@@ -75,6 +75,7 @@ data class DetailHeader(
     val meTaken: Boolean = false,
     val count: Int = -1,
     val cover: MediaItem? = null,
+    val tripRemoved: Int = 0,
 )
 
 sealed interface DetailEvent {
@@ -91,6 +92,8 @@ interface DetailCallbacks : LibraryCallbacks, CollectionsCallbacks {
     fun recover(ids: Collection<Long>) {}
     fun deleteForever(ids: Collection<Long>) {}
     fun removeFromAlbum(ids: Collection<Long>) {}
+    fun removeFromTrip(ids: Collection<Long>) {}
+    fun restoreTrip() {}
     fun setCover(mediaId: Long) {}
 }
 
@@ -262,8 +265,17 @@ class CollectionDetailViewModel @Inject constructor(
                 (p?.isMe == true) to (p?.isPet == true || all.any { it.isMe && it.id != p?.id })
             }.distinctUntilChanged()
         }
-        return combine(title, count, coverFlow(), combine(favorite, pinned, ::Pair), me) { t, c, cover, (fav, pin), (isMe, taken) ->
-            base.copy(title = t, count = c, cover = cover, personFavorite = fav, personMe = isMe, meTaken = taken, personPinned = pin)
+        val tripRemoved: Flow<Int> = if (ref is CollectionRef.TripRef) {
+            collections.tripExcludedCount(ref.fromDay, ref.toDay)
+        } else {
+            flowOf(0)
+        }
+        return combine(title, count, coverFlow(), combine(favorite, pinned, ::Pair), combine(me, tripRemoved, ::Pair)) { t, c, cover, (fav, pin), (m, removed) ->
+            val (isMe, taken) = m
+            base.copy(
+                title = t, count = c, cover = cover, personFavorite = fav, personMe = isMe, meTaken = taken,
+                personPinned = pin, tripRemoved = removed,
+            )
         }
     }
 
@@ -417,6 +429,19 @@ class CollectionDetailViewModel @Inject constructor(
             collections.removeFromAlbum(albumId, ids.toList())
             endSelection()
         }
+    }
+
+    override fun removeFromTrip(ids: Collection<Long>) {
+        if (ref !is CollectionRef.TripRef || ids.isEmpty()) return
+        viewModelScope.launch {
+            collections.excludeFromTrips(ids)
+            endSelection()
+        }
+    }
+
+    override fun restoreTrip() {
+        val trip = ref as? CollectionRef.TripRef ?: return
+        viewModelScope.launch { collections.restoreTripItems(trip.fromDay, trip.toDay) }
     }
 
     override fun setCover(mediaId: Long) {

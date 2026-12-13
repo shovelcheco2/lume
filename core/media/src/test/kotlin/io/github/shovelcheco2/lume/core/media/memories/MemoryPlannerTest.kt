@@ -40,6 +40,16 @@ class MemoryPlannerTest {
     }
 
     @Test
+    fun itemsRemovedFromTripsAreNotInTheTripMemory() {
+        val items = (20240710..20240714).flatMap { f.day(it, 6, lisbon) }
+        val trip = Trip(20240710, 20240714, items.size, items.first().id, lisbon, listOf("Lisboa"))
+        val removed = items.take(5).map { it.id }.toSet()
+        val candidate = planner.candidates(items, listOf(trip), today, removed).single { it.kind == MemoryKind.Trip }
+        assertEquals(items.size - 5, candidate.items.size)
+        assertTrue(candidate.items.none { it.id in removed })
+    }
+
+    @Test
     fun smallGroupsAreLeftOut() {
         val items = (20240710..20240711).flatMap { f.day(it, 2, lisbon) }
         val trip = Trip(20240710, 20240711, items.size, items.first().id, lisbon, listOf("Lisboa"))

@@ -13,6 +13,7 @@ import io.github.shovelcheco2.lume.core.database.dao.AlbumDao
 import io.github.shovelcheco2.lume.core.database.dao.CollectionPrefsDao
 import io.github.shovelcheco2.lume.core.database.dao.DuplicatesDao
 import io.github.shovelcheco2.lume.core.database.dao.EditDao
+import io.github.shovelcheco2.lume.core.database.dao.TripDao
 import io.github.shovelcheco2.lume.core.database.dao.MediaDao
 import io.github.shovelcheco2.lume.core.database.dao.MemoryDao
 import io.github.shovelcheco2.lume.core.database.dao.PeopleDao
@@ -58,6 +59,9 @@ object DatabaseModule {
 
     @Provides
     fun editDao(db: LumeDatabase): EditDao = db.editDao()
+
+    @Provides
+    fun tripDao(db: LumeDatabase): TripDao = db.tripDao()
 
     @Provides
     fun syncStateDao(db: LumeDatabase): SyncStateDao = db.syncStateDao()

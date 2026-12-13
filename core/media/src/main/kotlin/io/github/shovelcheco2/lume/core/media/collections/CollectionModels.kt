@@ -51,7 +51,7 @@ data class Trip(
     val place: Place?,
     val cities: List<String>,
 ) {
-    val filter: MediaFilter get() = MediaFilter.DayRange(fromDay, toDay)
+    val filter: MediaFilter get() = MediaFilter.Trip(fromDay, toDay)
     val key: String get() = "$fromDay-$toDay"
 }
 
@@ -112,7 +112,7 @@ sealed interface CollectionRef {
             is Device -> MediaFilter.Album(bucketId)
             is Album -> MediaFilter.UserAlbum(albumId)
             is Smart -> collection.filter
-            is TripRef -> MediaFilter.DayRange(fromDay, toDay)
+            is TripRef -> MediaFilter.Trip(fromDay, toDay)
             is PersonRef -> MediaFilter.Person(personId)
             is Other -> null
         }

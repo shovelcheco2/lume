@@ -12,6 +12,11 @@ import java.text.DecimalFormatSymbols
 
 val LocalAddToAlbum = staticCompositionLocalOf<((List<Long>) -> Unit)?> { null }
 
+/** Set by a screen whose items belong to a set the viewer can take them out of, such as a trip. */
+class ViewerRemoval(val label: String, val onRemove: (MediaItem) -> Unit)
+
+val LocalViewerRemoval = staticCompositionLocalOf<ViewerRemoval?> { null }
+
 val LocalOpenEditor = staticCompositionLocalOf<((MediaItem) -> Unit)?> { null }
 
 object ViewerJump {
@@ -38,6 +43,8 @@ internal class ViewerMenuActions(
     val pip: (() -> Unit)?,
     val wallpaper: () -> Unit,
     val openWith: () -> Unit,
+    val removeLabel: String? = null,
+    val remove: (() -> Unit)? = null,
 )
 
 @Composable
@@ -72,7 +79,10 @@ internal fun viewerMenuSections(
                     enabled = actions.addToAlbum != null,
                     onClick = actions.addToAlbum ?: {},
                 ),
-            ),
+                actions.remove?.let { remove ->
+                    LumeMenuItem(actions.removeLabel.orEmpty(), LumeIcons.Trash, onClick = remove)
+                },
+            ).filterNotNull(),
         ),
         LumeMenuSection(
             listOf(

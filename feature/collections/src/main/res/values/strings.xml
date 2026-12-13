@@ -238,4 +238,11 @@
     <string name="picker_permission_title">Photo access</string>
     <string name="picker_permission_body">Allow access to photos and videos to choose what to send to the other app.</string>
     <string name="picker_permission_allow">Allow Access</string>
+    <string name="trip_remove">Remove from Trip</string>
+    <string name="trip_remove_note">The items stay in your library.</string>
+    <string name="trip_restore_removed">Restore Removed Items</string>
+    <plurals name="trip_remove_confirm">
+        <item quantity="one">Remove %s Item from Trip</item>
+        <item quantity="other">Remove %s Items from Trip</item>
+    </plurals>
 </resources>

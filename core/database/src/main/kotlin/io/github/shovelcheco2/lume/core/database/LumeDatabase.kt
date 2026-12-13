@@ -11,6 +11,7 @@ import io.github.shovelcheco2.lume.core.database.dao.MemoryDao
 import io.github.shovelcheco2.lume.core.database.dao.PeopleDao
 import io.github.shovelcheco2.lume.core.database.dao.SearchDao
 import io.github.shovelcheco2.lume.core.database.dao.SyncStateDao
+import io.github.shovelcheco2.lume.core.database.dao.TripDao
 import io.github.shovelcheco2.lume.core.database.dao.VaultDao
 import io.github.shovelcheco2.lume.core.database.model.AlbumEntity
 import io.github.shovelcheco2.lume.core.database.model.AlbumItemEntity
@@ -30,6 +31,7 @@ import io.github.shovelcheco2.lume.core.database.model.SearchFtsEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchMlEntity
 import io.github.shovelcheco2.lume.core.database.model.SearchRecentEntity
 import io.github.shovelcheco2.lume.core.database.model.SyncStateEntity
+import io.github.shovelcheco2.lume.core.database.model.TripExclusionEntity
 import io.github.shovelcheco2.lume.core.database.model.VaultItemEntity
 
 /**
@@ -57,8 +59,9 @@ import io.github.shovelcheco2.lume.core.database.model.VaultItemEntity
         FaceScanEntity::class,
         MediaHashEntity::class,
         EditRecipeEntity::class,
+        TripExclusionEntity::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 abstract class LumeDatabase : RoomDatabase() {
@@ -72,6 +75,7 @@ abstract class LumeDatabase : RoomDatabase() {
     abstract fun peopleDao(): PeopleDao
     abstract fun duplicatesDao(): DuplicatesDao
     abstract fun editDao(): EditDao
+    abstract fun tripDao(): TripDao
 
     companion object {
         const val NAME = "lume.db"

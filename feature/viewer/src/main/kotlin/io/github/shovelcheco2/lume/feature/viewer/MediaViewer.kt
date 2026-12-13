@@ -461,6 +461,7 @@ private fun viewerMenu(
 ): List<LumeMenuSection> {
     val openChooser = stringResource(R.string.viewer_open_chooser)
     val addToAlbum = LocalAddToAlbum.current
+    val removal = LocalViewerRemoval.current
     val actions = ViewerMenuActions(
         copy = {
             val clipboard = context.getSystemService(ClipboardManager::class.java)
@@ -481,6 +482,8 @@ private fun viewerMenu(
         } else {
             null
         },
+        removeLabel = removal?.label,
+        remove = removal?.let { r -> { r.onRemove(item) } },
         wallpaper = onWallpaper,
         openWith = {
             val intent = Intent(Intent.ACTION_VIEW)

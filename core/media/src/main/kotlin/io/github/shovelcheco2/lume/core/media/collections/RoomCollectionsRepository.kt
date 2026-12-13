@@ -4,6 +4,8 @@ import androidx.paging.PagingData
 import io.github.shovelcheco2.lume.core.database.dao.AlbumDao
 import io.github.shovelcheco2.lume.core.database.dao.CollectionPrefsDao
 import io.github.shovelcheco2.lume.core.database.dao.MediaDao
+import io.github.shovelcheco2.lume.core.database.dao.TripDao
+import io.github.shovelcheco2.lume.core.database.model.TripExclusionEntity
 import io.github.shovelcheco2.lume.core.database.model.AlbumEntity
 import io.github.shovelcheco2.lume.core.database.model.AlbumRow
 import io.github.shovelcheco2.lume.core.database.model.CollectionSectionEntity
@@ -35,6 +37,7 @@ class RoomCollectionsRepository internal constructor(
     private val mediaDao: MediaDao,
     private val albumDao: AlbumDao,
     private val prefsDao: CollectionPrefsDao,
+    private val tripDao: TripDao,
     private val clock: Clock,
 ) : CollectionsRepository {
 
@@ -44,7 +47,8 @@ class RoomCollectionsRepository internal constructor(
         mediaDao: MediaDao,
         albumDao: AlbumDao,
         prefsDao: CollectionPrefsDao,
-    ) : this(media, mediaDao, albumDao, prefsDao, Clock.systemDefaultZone())
+        tripDao: TripDao,
+    ) : this(media, mediaDao, albumDao, prefsDao, tripDao, Clock.systemDefaultZone())
 
     private val tripPlanner = TripPlanner()
 
@@ -143,7 +147,7 @@ class RoomCollectionsRepository internal constructor(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun trips(): Flow<List<Trip>> =
-        mediaDao.observeLocated()
+        mediaDao.observeLocatedForTrips()
             .distinctUntilChanged()
             .mapLatest { rows -> buildTrips(rows) }
             .flowOn(Dispatchers.Default)
@@ -160,14 +164,24 @@ class RoomCollectionsRepository internal constructor(
             LocatedPoint(it.id, it.localDay, it.latitude, it.longitude, placeOf(it.placeCity, it.placeRegion, it.placeCountry))
         }
         return tripPlanner.plan(points).mapNotNull { planned ->
-            val range = MediaFilter.DayRange(planned.fromDay, planned.toDay)
+            val range = MediaFilter.Trip(planned.fromDay, planned.toDay)
             val count = media.count(range)
-            val cover = mediaDao.representatives(planned.fromDay, planned.toDay, 1).firstOrNull()?.id
+            val cover = mediaDao.tripRepresentatives(planned.fromDay, planned.toDay, 1).firstOrNull()?.id
                 ?: planned.pointIds.firstOrNull()
                 ?: return@mapNotNull null
             Trip(planned.fromDay, planned.toDay, count, cover, planned.place, planned.cities)
         }
     }
+
+    override suspend fun excludeFromTrips(mediaIds: Collection<Long>) =
+        tripDao.exclude(mediaIds.distinct().map { TripExclusionEntity(it) })
+
+    override suspend fun restoreTripItems(fromDay: Int, toDay: Int) = tripDao.restoreRange(fromDay, toDay)
+
+    override suspend fun tripExcludedIds(): Set<Long> = tripDao.excludedIds().toSet()
+
+    override fun tripExcludedCount(fromDay: Int, toDay: Int): Flow<Int> =
+        tripDao.observeExcludedCount(fromDay, toDay).distinctUntilChanged()
 
     override fun pinned(): Flow<List<CollectionRef>> =
         prefsDao.observePinned().map { rows -> rows.map { CollectionRef.parse(it.key) } }.distinctUntilChanged()

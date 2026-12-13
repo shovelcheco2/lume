@@ -49,6 +49,15 @@ interface CollectionsRepository {
 
     fun located(): Flow<List<GeoPoint>>
 
+    /** Takes items out of every trip without touching the files; [restoreTripItems] undoes it for a trip's days. */
+    suspend fun excludeFromTrips(mediaIds: Collection<Long>)
+
+    suspend fun restoreTripItems(fromDay: Int, toDay: Int)
+
+    suspend fun tripExcludedIds(): Set<Long>
+
+    fun tripExcludedCount(fromDay: Int, toDay: Int): Flow<Int>
+
     fun pinned(): Flow<List<CollectionRef>>
 
     suspend fun setPinned(ref: CollectionRef, pinned: Boolean)

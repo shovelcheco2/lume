@@ -32,7 +32,7 @@ class MemoryGenerator @Inject constructor(
             val trips = collections.trips().first()
             val existing = dao.all()
             val planner = MemoryPlanner(AndroidMemoryTexts(context), holidays = settings.showHolidays.value)
-            val candidates = planner.candidates(library, trips, today)
+            val candidates = planner.candidates(library, trips, today, collections.tripExcludedIds())
             val images = candidates.asSequence().flatMap { it.items }.filter { !it.isVideo }.distinctBy { it.id }.toList()
             val features = features(images)
             val planned = planner.finish(candidates, features, MemoryMerge.signals(existing))

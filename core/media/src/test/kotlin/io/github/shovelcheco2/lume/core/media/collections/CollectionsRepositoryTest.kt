@@ -44,7 +44,7 @@ class CollectionsRepositoryTest {
             .build()
         media = RoomMediaRepository(db.mediaDao())
         repo = RoomCollectionsRepository(
-            media, db.mediaDao(), db.albumDao(), db.collectionPrefsDao(), Clock.fixed(now, ZoneOffset.UTC),
+            media, db.mediaDao(), db.albumDao(), db.collectionPrefsDao(), db.tripDao(), Clock.fixed(now, ZoneOffset.UTC),
         )
     }
 
@@ -201,6 +201,50 @@ class CollectionsRepositoryTest {
         assertEquals(3, trips[0].count)
         assertEquals("PT", trips[0].place?.countryCode)
         assertEquals("Lisboa", media.get(105)!!.place?.city)
+    }
+
+    private suspend fun insertTripLibrary() {
+        val dao = db.mediaDao()
+        val base = Instant.parse("2024-01-01T12:00:00Z").toEpochMilli()
+        val rows = (0 until 12).map { i ->
+            val id = 100L + i
+            row(id, dateTaken = base + i * day).copy(localDay = DateKeys.localDay(base + i * day, ZoneOffset.UTC))
+        }
+        dao.upsertFromStore(rows)
+        dao.setMetaAll(
+            rows.mapIndexed { i, r ->
+                val away = i in 5..8
+                MetaResult(r.id, if (away) 38.72 else -23.55, if (away) -9.14 else -46.63, false, false, 0)
+            },
+        )
+    }
+
+    @Test
+    fun itemsRemovedFromTripsLeaveTheTripButNotTheDays() = runTest {
+        insertTripLibrary()
+        val trip = repo.trips().first().single()
+        assertEquals(listOf(105L, 106L, 107L, 108L), media.ids(trip.filter, SortOrder.OLDEST_FIRST))
+
+        repo.excludeFromTrips(listOf(106))
+        val after = repo.trips().first().single()
+        assertEquals(3, after.count)
+        assertEquals(listOf(105L, 107L, 108L), media.ids(after.filter, SortOrder.OLDEST_FIRST))
+        assertTrue(after.coverId != 106L)
+        assertEquals(1, media.count(MediaFilter.DayRange(20240107, 20240107)))
+        assertEquals(setOf(106L), repo.tripExcludedIds())
+        assertEquals(1, repo.tripExcludedCount(trip.fromDay, trip.toDay).first())
+    }
+
+    @Test
+    fun tripDisappearsWhenTooFewItemsRemain() = runTest {
+        insertTripLibrary()
+        repo.excludeFromTrips(listOf(105, 106))
+        assertTrue(repo.trips().first().isEmpty())
+
+        repo.restoreTripItems(20240106, 20240109)
+        val trip = repo.trips().first().single()
+        assertEquals(4, trip.count)
+        assertTrue(repo.tripExcludedIds().isEmpty())
     }
 
     @Test

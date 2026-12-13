@@ -72,14 +72,19 @@ class MemoryPlanner(
         return finish(candidates, features, feedback)
     }
 
-    fun candidates(library: List<MediaItem>, trips: List<Trip>, today: LocalDate): List<MemoryCandidate> {
+    fun candidates(
+        library: List<MediaItem>,
+        trips: List<Trip>,
+        today: LocalDate,
+        tripExcluded: Set<Long> = emptySet(),
+    ): List<MemoryCandidate> {
         val todayKey = dayKey(today)
         val past = library.filter { it.localDay in 1 until todayKey && !it.isTrashed && !it.isHidden && !it.isInVault }
         if (past.isEmpty()) return emptyList()
         val byDay = past.groupBy { it.localDay }
         val out = ArrayList<MemoryCandidate>()
         out += onThisDay(byDay, today)
-        val tripCandidates = trips(byDay, trips, today)
+        val tripCandidates = trips(byDay, trips, today, tripExcluded)
         out += tripCandidates
         val holidayCandidates = if (holidays) holidays(byDay, today) else emptyList()
         out += holidayCandidates
@@ -161,9 +166,14 @@ class MemoryPlanner(
         )
     }
 
-    private fun trips(byDay: Map<Int, List<MediaItem>>, trips: List<Trip>, today: LocalDate): List<MemoryCandidate> =
+    private fun trips(
+        byDay: Map<Int, List<MediaItem>>,
+        trips: List<Trip>,
+        today: LocalDate,
+        excluded: Set<Long>,
+    ): List<MemoryCandidate> =
         trips.filter { it.toDay < dayKey(today) }.mapNotNull { trip ->
-            val items = byDay.filterKeys { it in trip.fromDay..trip.toDay }.values.flatten()
+            val items = byDay.filterKeys { it in trip.fromDay..trip.toDay }.values.flatten().filter { it.id !in excluded }
             if (items.isEmpty()) return@mapNotNull null
             val place = trip.place
             val title = place?.city ?: place?.countryCode?.takeIf { it.isNotEmpty() }?.let(texts::countryName)

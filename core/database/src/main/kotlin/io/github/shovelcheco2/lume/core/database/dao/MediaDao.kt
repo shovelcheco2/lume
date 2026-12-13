@@ -25,6 +25,7 @@ import io.github.shovelcheco2.lume.core.database.model.MediaStoreFields
 import io.github.shovelcheco2.lume.core.database.model.MotionCandidate
 import io.github.shovelcheco2.lume.core.database.model.MotionResult
 import io.github.shovelcheco2.lume.core.database.model.PairingCandidate
+import io.github.shovelcheco2.lume.core.database.model.TripExclusionEntity
 import io.github.shovelcheco2.lume.core.database.model.VaultState
 import kotlinx.coroutines.flow.Flow
 
@@ -74,10 +75,10 @@ interface MediaDao {
     @Query("SELECT * FROM media WHERE id IN (:ids)")
     suspend fun getAll(ids: List<Long>): List<MediaEntity>
 
-    @RawQuery(observedEntities = [MediaEntity::class, AlbumItemEntity::class, FaceEntity::class])
+    @RawQuery(observedEntities = [MediaEntity::class, AlbumItemEntity::class, FaceEntity::class, TripExclusionEntity::class])
     fun pagingSource(query: SupportSQLiteQuery): PagingSource<Int, MediaEntity>
 
-    @RawQuery(observedEntities = [MediaEntity::class, AlbumItemEntity::class, FaceEntity::class])
+    @RawQuery(observedEntities = [MediaEntity::class, AlbumItemEntity::class, FaceEntity::class, TripExclusionEntity::class])
     fun observeList(query: SupportSQLiteQuery): Flow<List<MediaEntity>>
 
     @RawQuery
@@ -105,6 +106,12 @@ interface MediaDao {
             " AND localDay BETWEEN :fromDay AND :toDay ORDER BY isFavorite DESC, dateTaken DESC LIMIT :limit",
     )
     suspend fun representatives(fromDay: Int, toDay: Int, limit: Int): List<MediaEntity>
+
+    @Query(
+        "SELECT * FROM media WHERE " + VISIBLE + " AND " + MediaSql.NOT_TRIP_EXCLUDED +
+            " AND localDay BETWEEN :fromDay AND :toDay ORDER BY isFavorite DESC, dateTaken DESC LIMIT :limit",
+    )
+    suspend fun tripRepresentatives(fromDay: Int, toDay: Int, limit: Int): List<MediaEntity>
 
     @Query(
         "SELECT m.bucketId AS bucketId, m.bucketName AS bucketName, m.relativePath AS relativePath, " +
@@ -234,6 +241,13 @@ interface MediaDao {
             "WHERE " + VISIBLE + " AND latitude IS NOT NULL AND longitude IS NOT NULL ORDER BY dateTaken",
     )
     fun observeLocated(): Flow<List<LocatedRow>>
+
+    @Query(
+        "SELECT id, localDay, dateTaken, latitude, longitude, placeCity, placeRegion, placeCountry FROM media " +
+            "WHERE " + VISIBLE + " AND " + MediaSql.NOT_TRIP_EXCLUDED +
+            " AND latitude IS NOT NULL AND longitude IS NOT NULL ORDER BY dateTaken",
+    )
+    fun observeLocatedForTrips(): Flow<List<LocatedRow>>
 
     @Query(
         "SELECT id, uri, mimeType, mediaType, dateModified FROM media WHERE metaScannedStamp != dateModified " +

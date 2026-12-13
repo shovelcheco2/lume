@@ -246,4 +246,12 @@
     <string name="picker_permission_title">Acesso às fotos</string>
     <string name="picker_permission_body">Permita o acesso às fotos e vídeos para escolher o que enviar ao outro app.</string>
     <string name="picker_permission_allow">Permitir Acesso</string>
+    <string name="trip_remove">Remover da Viagem</string>
+    <string name="trip_remove_note">Os itens continuam na sua Fototeca.</string>
+    <string name="trip_restore_removed">Restaurar Itens Removidos</string>
+    <plurals name="trip_remove_confirm">
+        <item quantity="one">Remover %s Item da Viagem</item>
+        <item quantity="many">Remover %s Itens da Viagem</item>
+        <item quantity="other">Remover %s Itens da Viagem</item>
+    </plurals>
 </resources>

@@ -47,6 +47,7 @@ The demo images use free media only; see [Credits](#screenshot-media).
 - Grid by day, month and year, with pinch to change density
 - Batch selection and filters
 - Newest at the bottom, as on iOS
+- Option to hide WhatsApp photos and videos without deleting anything
 
 ### Viewer
 

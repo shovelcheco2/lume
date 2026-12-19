@@ -44,6 +44,7 @@ As imagens de demonstração usam só mídia livre; ver [Créditos](#mídia-das-
 - Grade por dia, mês e ano, com pinça para mudar a densidade
 - Seleção em lote e filtros
 - Mais recente embaixo, como no iOS
+- Opção para ocultar as fotos e vídeos do WhatsApp, sem apagar nada
 
 ### Visualizador
 

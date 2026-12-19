@@ -61,6 +61,7 @@ interface CollectionsCallbacks {
     fun setFullHdr(on: Boolean) {}
     fun setShowFeatured(on: Boolean) {}
     fun setShowHolidays(on: Boolean) {}
+    fun setHideWhatsApp(on: Boolean) {}
     fun namePerson(personId: Long, name: String) {}
     fun removePerson(personId: Long) {}
     fun setPersonFavorite(personId: Long, favorite: Boolean) {}
@@ -126,9 +127,10 @@ class CollectionsViewModel @Inject constructor(
         ProfileUi(autoPlayMotion = motion, loopVideos = loop, fullHdr = hdr, showFeatured = featured, showHolidays = holidays)
     }
 
-    private val profile: Flow<ProfileUi> = combine(viewing, settings.name, media.counts()) { p, name, counts ->
-        p.copy(name = name, photos = counts.photos, videos = counts.videos)
-    }
+    private val profile: Flow<ProfileUi> =
+        combine(viewing, settings.name, media.counts(), settings.hideWhatsApp) { p, name, counts, whatsApp ->
+            p.copy(name = name, photos = counts.photos, videos = counts.videos, hideWhatsApp = whatsApp)
+        }
 
     private val syncPending: Flow<Int> = sync.status.map { if (it.isAnalyzing) it.pending else 0 }.distinctUntilChanged()
 
@@ -161,6 +163,7 @@ class CollectionsViewModel @Inject constructor(
     override fun setFullHdr(on: Boolean) = settings.setFullHdr(on)
     override fun setShowFeatured(on: Boolean) = settings.setShowFeatured(on)
     override fun setShowHolidays(on: Boolean) = settings.setShowHolidays(on)
+    override fun setHideWhatsApp(on: Boolean) = settings.setHideWhatsApp(on)
 
     override fun setPersonFavorite(personId: Long, favorite: Boolean) {
         viewModelScope.launch { people.setFavorite(personId, favorite) }

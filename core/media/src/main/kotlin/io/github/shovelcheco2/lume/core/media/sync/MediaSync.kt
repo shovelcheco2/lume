@@ -10,14 +10,17 @@ import android.provider.MediaStore
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.shovelcheco2.lume.core.media.di.MediaScope
+import io.github.shovelcheco2.lume.core.media.memories.MemoryWork
 import io.github.shovelcheco2.lume.core.media.meta.MediaMetaScanner
 import io.github.shovelcheco2.lume.core.media.motion.MediaAnalyzer
 import io.github.shovelcheco2.lume.core.media.permission.MediaPermissionState
 import io.github.shovelcheco2.lume.core.media.permission.MediaPermissions
+import io.github.shovelcheco2.lume.core.media.settings.LumeSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -60,6 +63,8 @@ class MediaSyncManager @Inject constructor(
     private val permissions: MediaPermissions,
     private val searchIndex: SearchIndex,
     private val searchScheduler: SearchScheduler,
+    private val settings: LumeSettings,
+    private val memories: MemoryWork,
     @param:MediaScope private val scope: CoroutineScope,
 ) : MediaSync {
     private val _status = MutableStateFlow(SyncStatus())
@@ -98,6 +103,13 @@ class MediaSyncManager @Inject constructor(
                     unregisterObserver()
                 }
                 previous = state
+            }
+        }
+        scope.launch {
+            // The filter changes which rows MediaStore returns without bumping any generation.
+            settings.hideWhatsApp.drop(1).collect {
+                syncNow(full = true)
+                memories.runNow()
             }
         }
     }

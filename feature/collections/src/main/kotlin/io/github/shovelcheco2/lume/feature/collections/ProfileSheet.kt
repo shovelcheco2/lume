@@ -142,6 +142,13 @@ internal fun ProfileContent(
                 LumeToggleRow(stringResource(R.string.profile_full_hdr), profile.fullHdr, callbacks::setFullHdr)
             }
             InsetGroup(
+                header = stringResource(R.string.profile_library),
+                footer = stringResource(R.string.profile_hide_whatsapp_footer),
+                prominentHeader = true,
+            ) {
+                LumeToggleRow(stringResource(R.string.profile_hide_whatsapp), profile.hideWhatsApp, callbacks::setHideWhatsApp)
+            }
+            InsetGroup(
                 header = stringResource(R.string.profile_highlights),
                 footer = stringResource(R.string.profile_show_featured_footer),
                 prominentHeader = true,

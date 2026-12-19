@@ -33,6 +33,9 @@ class LumeSettings @Inject constructor(@param:ApplicationContext context: Contex
     private val _showHolidays = MutableStateFlow(prefs.getBoolean(KEY_SHOW_HOLIDAYS, true))
     val showHolidays: StateFlow<Boolean> = _showHolidays.asStateFlow()
 
+    private val _hideWhatsApp = MutableStateFlow(prefs.getBoolean(KEY_HIDE_WHATSAPP, false))
+    val hideWhatsApp: StateFlow<Boolean> = _hideWhatsApp.asStateFlow()
+
     fun setName(name: String) {
         val clean = name.trim()
         _name.value = clean
@@ -43,6 +46,7 @@ class LumeSettings @Inject constructor(@param:ApplicationContext context: Contex
     fun setFullHdr(on: Boolean) = put(_fullHdr, KEY_FULL_HDR, on)
     fun setShowFeatured(on: Boolean) = put(_showFeatured, KEY_SHOW_FEATURED, on)
     fun setShowHolidays(on: Boolean) = put(_showHolidays, KEY_SHOW_HOLIDAYS, on)
+    fun setHideWhatsApp(on: Boolean) = put(_hideWhatsApp, KEY_HIDE_WHATSAPP, on)
 
     fun setLoopVideos(on: Boolean) {
         _loopVideos.value = on
@@ -63,6 +67,7 @@ class LumeSettings @Inject constructor(@param:ApplicationContext context: Contex
         private const val KEY_FULL_HDR = "full_hdr"
         private const val KEY_SHOW_FEATURED = "show_featured"
         private const val KEY_SHOW_HOLIDAYS = "show_holidays"
+        private const val KEY_HIDE_WHATSAPP = "hide_whatsapp"
 
         fun initials(name: String): String {
             val words = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }

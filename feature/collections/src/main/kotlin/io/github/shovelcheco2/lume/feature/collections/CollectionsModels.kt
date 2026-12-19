@@ -74,6 +74,7 @@ data class ProfileUi(
     val fullHdr: Boolean = true,
     val showFeatured: Boolean = true,
     val showHolidays: Boolean = true,
+    val hideWhatsApp: Boolean = false,
 )
 
 object DetailKeys {

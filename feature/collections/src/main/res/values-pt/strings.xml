@@ -183,6 +183,9 @@
     <string name="profile_loop_videos">Vídeos em Loop</string>
     <string name="profile_full_hdr">Ver HDR Completo</string>
     <string name="profile_full_hdr_footer">Ajusta a tela automaticamente para mostrar o alcance dinâmico completo (HDR) das fotos.</string>
+    <string name="profile_library">Biblioteca</string>
+    <string name="profile_hide_whatsapp">Ocultar Mídias do WhatsApp</string>
+    <string name="profile_hide_whatsapp_footer">Fotos e vídeos enviados ou recebidos no WhatsApp ficam fora da biblioteca, das memórias e das viagens. Nada é apagado, e as cópias que você salvar em outra pasta continuam aparecendo.</string>
     <string name="profile_highlights">Destaques</string>
     <string name="profile_show_featured">Mostrar Conteúdo em Destaque</string>
     <string name="profile_show_featured_footer">Permita que Fotos e Memórias em Destaque apareçam automaticamente neste dispositivo.</string>

@@ -175,6 +175,9 @@
     <string name="profile_loop_videos">Loop Videos</string>
     <string name="profile_full_hdr">View Full HDR</string>
     <string name="profile_full_hdr_footer">Automatically adjust the display to show the complete dynamic range (HDR) of photos.</string>
+    <string name="profile_library">Library</string>
+    <string name="profile_hide_whatsapp">Hide WhatsApp Media</string>
+    <string name="profile_hide_whatsapp_footer">Photos and videos sent or received in WhatsApp stay out of the library, memories and trips. Nothing is deleted, and copies you save to another folder still appear.</string>
     <string name="profile_highlights">Featured Content</string>
     <string name="profile_show_featured">Show Featured Content</string>
     <string name="profile_show_featured_footer">Allow featured photos and memories to appear automatically on this device.</string>

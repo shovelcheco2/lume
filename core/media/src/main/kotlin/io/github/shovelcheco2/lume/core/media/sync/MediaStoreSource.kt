@@ -11,6 +11,7 @@ import android.provider.MediaStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.shovelcheco2.lume.core.database.model.MediaKind
 import io.github.shovelcheco2.lume.core.database.model.MediaStoreFields
+import io.github.shovelcheco2.lume.core.media.settings.LumeSettings
 import java.time.ZoneId
 import javax.inject.Inject
 
@@ -27,6 +28,7 @@ interface MediaStoreSource {
 
 class AndroidMediaStoreSource @Inject constructor(
     @param:ApplicationContext private val context: Context,
+    private val settings: LumeSettings,
 ) : MediaStoreSource {
     private val resolver: ContentResolver = context.contentResolver
 
@@ -94,6 +96,11 @@ class AndroidMediaStoreSource @Inject constructor(
             if (pathPrefixes.isNotEmpty()) {
                 clauses += pathPrefixes.joinToString(" OR ", "(", ")") { "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?" }
                 pathPrefixes.forEach { params += "$it%" }
+            }
+            if (settings.hideWhatsApp.value) {
+                val path = MediaStore.MediaColumns.RELATIVE_PATH
+                clauses += WHATSAPP_PATHS.joinToString(" OR ", "($path IS NULL OR NOT (", "))") { "$path LIKE ?" }
+                WHATSAPP_PATHS.forEach { params += "$it%" }
             }
             if (clauses.isNotEmpty()) {
                 putString(ContentResolver.QUERY_ARG_SQL_SELECTION, clauses.joinToString(" AND "))
@@ -163,6 +170,13 @@ class AndroidMediaStoreSource @Inject constructor(
     private companion object {
         const val CHUNK = 500
         const val PATH_PREFIXES_KEY = "io.github.shovelcheco2.lume.MEDIA_PATH_PREFIXES"
+        // The app's own media tree only: copies the user saves elsewhere (Pictures, DCIM, Download) stay.
+        val WHATSAPP_PATHS = listOf(
+            "Android/media/com.whatsapp/",
+            "Android/media/com.whatsapp.w4b/",
+            "WhatsApp/Media/",
+            "WhatsApp Business/Media/",
+        )
         val ID_ONLY = arrayOf(MediaStore.MediaColumns._ID)
         val PROJECTION = arrayOf(
             MediaStore.MediaColumns._ID,
